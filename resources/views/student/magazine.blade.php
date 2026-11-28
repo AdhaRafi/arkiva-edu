@@ -103,7 +103,7 @@
     ];
 @endphp
 
-<x-layouts.student :title="$currentIssue['issue_no'].' · '.$currentIssue['title']">
+<x-layouts.student :title="$currentIssue['issue_no'].' · '.$currentIssue['title']" :active-slug="$currentIssue['slug']">
     <div
         x-data="{
             page: 1,
@@ -200,7 +200,7 @@
                     @foreach($issues as $slug => $issueCard)
                         @php
                             $isSelected = $currentIssue['slug'] === $slug;
-                            $issueHref = $loop->first ? route('home').'#magazine-reader' : route('magazine.issue', $slug).'#magazine-reader';
+                            $issueHref = \App\Support\AiMagazineCatalog::issueUrl($slug).'#magazine-reader';
                         @endphp
                         <a
                             href="{{ $issueHref }}"

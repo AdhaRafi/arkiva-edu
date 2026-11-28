@@ -685,4 +685,24 @@ class AiMagazineCatalog
 
         return $all['ai-foundations'];
     }
+
+    /**
+     * Build an issue URL that works identically in Laravel routes and static subpath exports (e.g. GitHub Pages).
+     */
+    public static function issueUrl(string $slug, ?string $locale = null): string
+    {
+        if (! config('app.static_export')) {
+            return $slug === 'ai-foundations' ? route('home') : route('magazine.issue', $slug);
+        }
+
+        $useLocale = $locale ?? app()->getLocale();
+        $base = rtrim((string) config('app.static_base', ''), '/');
+        $prefix = $base.($useLocale === 'id' ? '/id' : '');
+
+        if ($slug === 'ai-foundations') {
+            return ($prefix !== '' ? $prefix : '').'/';
+        }
+
+        return $prefix.'/magazine/'.$slug.'/';
+    }
 }

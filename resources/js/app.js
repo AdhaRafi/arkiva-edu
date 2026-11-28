@@ -764,11 +764,13 @@ const createLiquidNavbar = (cfg = {}) => ({
         window.addEventListener('liquid-nav-go', onExternalGo);
         this._cleanups.push(() => window.removeEventListener('liquid-nav-go', onExternalGo));
 
+        const normPath = (p) => p.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
+
         const onPopState = () => {
-            const path = window.location.pathname.replace(/\/+$/, '') || '/';
+            const path = normPath(window.location.pathname);
             const idx = this.items.findIndex((it) => {
                 try {
-                    const p = new URL(it.href, window.location.origin).pathname.replace(/\/+$/, '') || '/';
+                    const p = normPath(new URL(it.href, window.location.origin).pathname);
                     return p === path;
                 } catch (_) {
                     return false;
@@ -876,8 +878,9 @@ const createLiquidNavbar = (cfg = {}) => ({
             return;
         }
 
-        const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
-        const nextPath = urlObj.pathname.replace(/\/+$/, '') || '/';
+        const norm = (p) => p.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/';
+        const currentPath = norm(window.location.pathname);
+        const nextPath = norm(urlObj.pathname);
 
         if (!changed && currentPath === nextPath) {
             if (scrollReader || urlObj.hash === '#magazine-reader') {
@@ -919,6 +922,11 @@ const createLiquidNavbar = (cfg = {}) => ({
 
             if (doc.title) {
                 document.title = doc.title;
+            }
+            const newLoc = doc.getElementById('arkiva-static-locale-link');
+            const curLoc = document.getElementById('arkiva-static-locale-link');
+            if (newLoc && curLoc && newLoc.getAttribute('href')) {
+                curLoc.setAttribute('href', newLoc.getAttribute('href'));
             }
             if (pushHistory && (currentPath !== nextPath || window.location.hash !== urlObj.hash)) {
                 window.history.pushState({ issueIndex: this.current }, '', urlObj.pathname + urlObj.search + urlObj.hash);

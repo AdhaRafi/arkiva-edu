@@ -60,7 +60,8 @@
         $rawName = trim((string) config('app.name', 'Arkiva Edu'));
         $parts = preg_split('/\s+/', $rawName, 2) ?: [$rawName];
         $allIssues = \App\Support\AiMagazineCatalog::all();
-        $activeIssueSlug = request()->route('issueSlug') ?? 'ai-foundations';
+        $activeIssueSlug = $activeSlug ?? request()->route('issueSlug') ?? 'ai-foundations';
+        $homeHref = \App\Support\AiMagazineCatalog::issueUrl('ai-foundations');
         $fxByIndex = ['glow', 'spin', 'plane', 'drop'];
         $liquidNavItems = [];
         $initialNavIdx = 0;
@@ -72,7 +73,7 @@
                 'slug' => $iss['slug'],
                 'label' => $iss['nav_label'],
                 'short' => sprintf('%02d', $idx + 1),
-                'href' => $idx === 0 ? route('home') : route('magazine.issue', $iss['slug']),
+                'href' => \App\Support\AiMagazineCatalog::issueUrl($iss['slug']),
                 'fx' => $fxByIndex[$idx] ?? 'pop',
             ];
         }
@@ -81,7 +82,7 @@
     <header class="bg-[#FAF5EC] dark:bg-[#1A1822] border-b border-[#EFE6D8] dark:border-[#2C2838] sticky top-0 z-50 overflow-x-clip">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 lg:py-0 lg:h-18 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2 gap-x-3">
             <a
-                href="{{ route('home') }}"
+                href="{{ $homeHref }}"
                 @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 0, href: $el.href, scrollReader: false } })); }"
                 class="order-1 inline-flex items-center gap-2.5 min-h-11 px-1 shrink-0"
             >
@@ -223,7 +224,7 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#E8DEC9] dark:border-[#2C2838]">
                     <div class="md:col-span-5">
-                        <a href="{{ route('home') }}" class="inline-flex items-center gap-3 min-h-11">
+                        <a href="{{ $homeHref }}" class="inline-flex items-center gap-3 min-h-11">
                             <img
                                 src="{{ asset('images/arkiva-logo-icon.png') }}"
                                 alt=""
@@ -246,7 +247,7 @@
                             @foreach($allIssues as $slug => $issueItem)
                                 <li>
                                     <a
-                                        href="{{ $loop->first ? route('home') : route('magazine.issue', $slug) }}"
+                                        href="{{ \App\Support\AiMagazineCatalog::issueUrl($slug) }}"
                                         @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: {{ $loop->index }}, href: $el.href, scrollReader: false } })); window.scrollTo({ top: 0, behavior: 'smooth' }); }"
                                         class="inline-flex items-center min-h-11 text-[#52525B] dark:text-[#C4C2CE] hover:text-[#5B32F0] dark:hover:text-[#A78BFA] font-medium"
                                     >
@@ -291,10 +292,12 @@
     </footer>
 
     @php $isIndo = app()->getLocale() === 'id'; @endphp
-    <form id="arkiva-locale-form" method="POST" action="{{ route('locale.switch') }}" class="hidden">
-        @csrf
-        <input type="hidden" name="locale" value="{{ $isIndo ? 'en' : 'id' }}">
-    </form>
+    @if(! config('app.static_export'))
+        <form id="arkiva-locale-form" method="POST" action="{{ route('locale.switch') }}" class="hidden">
+            @csrf
+            <input type="hidden" name="locale" value="{{ $isIndo ? 'en' : 'id' }}">
+        </form>
+    @endif
 
     <div
         class="arkiva-fab fixed bottom-5 right-5 z-50 flex flex-col items-end"
@@ -366,24 +369,45 @@
                 <span class="arkiva-fab-label" x-text="darkMode ? @js(__('Light Theme')) : @js(__('Dark Theme'))">{{ __('Dark Theme') }}</span>
             </button>
 
-            <button
-                type="submit"
-                form="arkiva-locale-form"
-                style="--item-idx: 0; --eject-y: 64px;"
-                class="arkiva-fab-item cursor-pointer"
-            >
-                <span aria-hidden="true" class="arkiva-fab-badge">
-                    <svg class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m5 8 6 6" />
-                        <path d="m4 14 6-6 2-3" />
-                        <path d="M2 5h12" />
-                        <path d="M7 2h1" />
-                        <path d="m22 22-5-10-5 10" />
-                        <path d="M14 18h6" />
-                    </svg>
-                </span>
-                <span class="arkiva-fab-label">{{ $isIndo ? 'Terjemahkan UI: English' : 'Translate UI: Indonesia' }}</span>
-            </button>
+            @if(config('app.static_export'))
+                <a
+                    id="arkiva-static-locale-link"
+                    href="{{ \App\Support\AiMagazineCatalog::issueUrl($activeIssueSlug, $isIndo ? 'en' : 'id') }}"
+                    style="--item-idx: 0; --eject-y: 64px;"
+                    class="arkiva-fab-item cursor-pointer"
+                >
+                    <span aria-hidden="true" class="arkiva-fab-badge">
+                        <svg class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 8 6 6" />
+                            <path d="m4 14 6-6 2-3" />
+                            <path d="M2 5h12" />
+                            <path d="M7 2h1" />
+                            <path d="m22 22-5-10-5 10" />
+                            <path d="M14 18h6" />
+                        </svg>
+                    </span>
+                    <span class="arkiva-fab-label">{{ $isIndo ? 'Terjemahkan UI: English' : 'Translate UI: Indonesia' }}</span>
+                </a>
+            @else
+                <button
+                    type="submit"
+                    form="arkiva-locale-form"
+                    style="--item-idx: 0; --eject-y: 64px;"
+                    class="arkiva-fab-item cursor-pointer"
+                >
+                    <span aria-hidden="true" class="arkiva-fab-badge">
+                        <svg class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 8 6 6" />
+                            <path d="m4 14 6-6 2-3" />
+                            <path d="M2 5h12" />
+                            <path d="M7 2h1" />
+                            <path d="m22 22-5-10-5 10" />
+                            <path d="M14 18h6" />
+                        </svg>
+                    </span>
+                    <span class="arkiva-fab-label">{{ $isIndo ? 'Terjemahkan UI: English' : 'Translate UI: Indonesia' }}</span>
+                </button>
+            @endif
         </div>
 
         <div class="relative flex items-center justify-center">
