@@ -54,11 +54,11 @@ Artisan::command('export:static {--base= : Subpath prefix such as /arkiva-edu} {
     ]);
     URL::forceRootUrl($sentinelOrigin.$base);
 
-    $issues = AiMagazineCatalog::all();
     $count = 0;
 
     foreach (['en', 'id'] as $locale) {
         App::setLocale($locale);
+        $issues = AiMagazineCatalog::all($locale);
         $localePrefix = $locale === 'id' ? '/id' : '';
 
         foreach ($issues as $slug => $currentIssue) {
@@ -68,11 +68,18 @@ Artisan::command('export:static {--base= : Subpath prefix such as /arkiva-edu} {
             ])->render();
 
             $html = preg_replace('#https?:(?:\\\\*/)+static-export\.invalid#i', '', $html) ?? $html;
-            $html = preg_replace(
-                '#src=["\'][^"\']*?/livewire(?:-[a-z0-9]+)?/livewire(?:\.min)?\.js(?:\?[^"\']*)?["\']#i',
-                'src="'.$base.'/vendor/livewire/livewire.min.js"',
-                $html
-            ) ?? $html;
+
+            $expectedScript = $base.'/vendor/livewire/livewire.min.js';
+            if (! str_contains($html, $expectedScript)) {
+                $this->error("Static export integrity error: missing {$expectedScript} in {$locale}/{$slug}");
+
+                return 1;
+            }
+            if (str_contains($html, 'static-export.invalid')) {
+                $this->error("Static export integrity error: unrewritten sentinel origin in {$locale}/{$slug}");
+
+                return 1;
+            }
 
             $relDir = $slug === 'ai-foundations'
                 ? ltrim($localePrefix, '/')

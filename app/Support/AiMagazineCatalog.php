@@ -9,8 +9,12 @@ class AiMagazineCatalog
      *
      * @return array<string, array<string, mixed>>
      */
-    public static function all(): array
+    public static function all(?string $locale = null): array
     {
+        if (($locale ?? app()->getLocale()) === 'id') {
+            return AiMagazineCatalogId::all();
+        }
+
         return [
             'ai-foundations' => [
                 'slug' => 'ai-foundations',

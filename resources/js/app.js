@@ -988,6 +988,9 @@ const createLiquidNavbar = (cfg = {}) => ({
         }
         this.updateCoveredItems();
         this.drawFrame();
+        if (this._navEl) {
+            this._navEl.dataset.ready = 'true';
+        }
         if (s.moving) this.loop();
     },
 

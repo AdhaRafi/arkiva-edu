@@ -17,7 +17,7 @@
     $carouselPages = [
         [
             'num' => '01.',
-            'badge' => 'Cover & Vocab',
+            'badge' => __('Cover & Vocab'),
             'title' => $currentIssue['editorial_heading'],
             'desc' => $currentIssue['deck'],
             'img' => asset($cPhotos[1]['img']),
@@ -30,7 +30,7 @@
         ],
         [
             'num' => '02.',
-            'badge' => 'Explanations',
+            'badge' => __('Explanations'),
             'title' => $p2['heading'],
             'desc' => $p2['photo_caption'],
             'img' => asset($cPhotos[2]['img']),
@@ -43,7 +43,7 @@
         ],
         [
             'num' => '03.',
-            'badge' => 'Infographics',
+            'badge' => __('Infographics'),
             'title' => $p3['heading'],
             'desc' => $p3['sub'],
             'img' => asset($cPhotos[3]['img']),
@@ -56,7 +56,7 @@
         ],
         [
             'num' => '04.',
-            'badge' => 'Arguments',
+            'badge' => __('Arguments'),
             'title' => $p4['heading'],
             'desc' => $p4['intro'],
             'img' => asset($cPhotos[4]['img']),
@@ -69,9 +69,9 @@
         ],
         [
             'num' => '05.',
-            'badge' => 'Quiz & PNG Award',
+            'badge' => __('Quiz & PNG Award'),
             'title' => $p5['table_heading'],
-            'desc' => 'Complete the 4-question comprehension check on Page 05 to download your PNG certificate for this issue.',
+            'desc' => __('Complete the 4-question comprehension check on Page 05 to download your PNG certificate for this issue.'),
             'img' => asset($cPhotos[5]['img']),
             'alt' => $cPhotos[5]['alt'],
             'bg' => 'bg-[#EAF3FA] dark:bg-[#142230]',
@@ -84,22 +84,22 @@
 
     $readerAwardConfig = [
         'initialName' => auth()->user()?->name ?? '',
-        'fallbackName' => 'Arkiva AI Learner',
+        'fallbackName' => __('Arkiva AI Learner'),
         'stageSlug' => $currentIssue['slug'],
         'stageCode' => $currentIssue['issue_no'],
         'stageLabel' => $currentIssue['focus'],
         'tagline' => $currentIssue['title'],
         'logoUrl' => asset('images/arkiva-logo-icon.png'),
         'characterUrl' => asset($currentIssue['cutout']),
-        'badgeLabel' => 'AI E-MAGAZINE READER AWARD',
-        'eyebrow' => 'CERTIFICATE OF AI & ENGLISH LITERACY',
-        'presentedTo' => 'This award is proudly presented to',
+        'badgeLabel' => __('AI E-MAGAZINE READER AWARD'),
+        'eyebrow' => __('CERTIFICATE OF AI & ENGLISH LITERACY'),
+        'presentedTo' => __('This award is proudly presented to'),
         'bodyText' => $p5['award_body'],
-        'dateLabel' => 'Issued Date',
+        'dateLabel' => __('Issued Date'),
         'issuedDate' => now()->format('d M Y'),
-        'statusLabel' => 'Edition Completed',
+        'statusLabel' => __('Edition Completed'),
         'statusValue' => $p5['award_title'],
-        'verifiedLabel' => 'Published by',
+        'verifiedLabel' => __('Published by'),
     ];
 @endphp
 
@@ -132,7 +132,7 @@
             },
             submitQuiz() {
                 if (!this.quizAnswers.q1 || !this.quizAnswers.q2 || !this.quizAnswers.q3 || !this.quizAnswers.q4) {
-                    this.quizError = 'Please answer all 4 questions first to unlock this issue PNG Award.';
+                    this.quizError = @js(__('Please answer all 4 questions first to unlock this issue PNG Award.'));
                     return;
                 }
                 this.quizError = '';
@@ -164,13 +164,13 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
                 <div class="text-center max-w-3xl mx-auto mb-8">
                     <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                        ARKIVA EDU · INTERACTIVE ENGLISH AI MAGAZINE LIBRARY · 4 EDITIONS
+                        {{ __('ARKIVA EDU · INTERACTIVE ENGLISH AI MAGAZINE LIBRARY · 4 EDITIONS') }}
                     </p>
                     <h1 class="font-display mt-2 font-extrabold tracking-[-0.025em] text-[#141418] dark:text-[#F5F5F7] leading-[1.1]" style="font-size: clamp(2rem, 4.4vw, 3.35rem);">
-                        Learn Artificial Intelligence Through Interactive English E-Magazines
+                        {{ __('Learn Artificial Intelligence Through Interactive English E-Magazines') }}
                     </h1>
                     <p class="mt-3.5 text-sm sm:text-base font-medium text-[#4A4A55] dark:text-[#C8C6D4]">
-                        Pick any of the 4 five-page magazine editions below to explore how AI works, build English tech vocabulary, study verified research infographics, and earn a downloadable PNG certificate for every edition you complete.
+                        {{ __('Pick any of the 4 five-page magazine editions below to explore how AI works, build English tech vocabulary, study verified research infographics, and earn a downloadable PNG certificate for every edition you complete.') }}
                     </p>
 
                     <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -273,7 +273,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45]">
                     <div>
                         <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                            NOW READING · {{ $currentIssue['issue_no'] }} OF 04 (5 PAGES)
+                            {{ __('NOW READING') }} · {{ $currentIssue['issue_no'] }} {{ __('OF 04 (5 PAGES)') }}
                         </p>
                         <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
                             {{ $currentIssue['title'] }}
@@ -307,11 +307,11 @@
                 >
                     @php
                         $magTabs = [
-                            1 => '01 · Cover & Vocab',
-                            2 => '02 · Explanations',
-                            3 => '03 · Infographics',
-                            4 => '04 · Pros & Cons',
-                            5 => '05 · Quiz & Award',
+                            1 => __('01 · Cover & Vocab'),
+                            2 => __('02 · Explanations'),
+                            3 => __('03 · Infographics'),
+                            4 => __('04 · Pros & Cons'),
+                            5 => __('05 · Quiz & Award'),
                         ];
                     @endphp
                     @foreach($magTabs as $pNum => $pLabel)
@@ -347,8 +347,8 @@
                         </svg>
 
                         <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-white/20 text-xs font-bold tracking-wider uppercase">
-                            <span>ARKIVA EDU · AI LEARNING E-MAGAZINE</span>
-                            <span>{{ $currentIssue['issue_no'] }} · PAGE 01 / 05</span>
+                            <span>ARKIVA EDU · {{ __('AI Learning E-Magazine') }}</span>
+                            <span>{{ $currentIssue['issue_no'] }} · {{ __('PAGE 01 / 05') }}</span>
                         </div>
 
                         <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-end pt-5 sm:pt-6">
@@ -395,7 +395,7 @@
                     <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         <div class="lg:col-span-6 space-y-3.5">
                             <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                                EDITOR'S INTRODUCTION
+                                {{ __("EDITOR'S INTRODUCTION") }}
                             </p>
                             <h4 class="font-display text-xl sm:text-2xl font-extrabold text-[#141418] dark:text-[#F5F5F7] leading-snug">
                                 {{ $currentIssue['editorial_heading'] }}
@@ -411,10 +411,10 @@
                         <div class="lg:col-span-6 rounded-2xl bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452] p-5 sm:p-6 space-y-3.5">
                             <div class="flex items-center justify-between gap-2">
                                 <p class="font-display text-sm font-extrabold uppercase tracking-wide text-[#5B32F0] dark:text-[#C4B5FD]">
-                                    AI ENGLISH VOCABULARY IN THIS ISSUE
+                                    {{ __('AI ENGLISH VOCABULARY IN THIS ISSUE') }}
                                 </p>
                                 <span class="px-2.5 py-0.5 rounded-full bg-[#ECE4FF] dark:bg-[#352C57] text-[#3B1D9E] dark:text-[#DDD6FE] text-[11px] font-bold">
-                                    4 Key Terms
+                                    {{ __('4 Key Terms') }}
                                 </span>
                             </div>
 
@@ -447,8 +447,8 @@
                     class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                        <span>{{ $currentIssue['issue_no'] }} · DEEP-DIVE EXPLANATION</span>
-                        <span>PAGE 02 / 05</span>
+                        <span>{{ $currentIssue['issue_no'] }} · {{ __('DEEP-DIVE EXPLANATION') }}</span>
+                        <span>{{ __('PAGE 02 / 05') }}</span>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -514,8 +514,8 @@
                     class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                        <span>{{ $currentIssue['issue_no'] }} · VERIFIED FACTS &amp; INFOGRAPHICS</span>
-                        <span>PAGE 03 / 05</span>
+                        <span>{{ $currentIssue['issue_no'] }} · {{ __('VERIFIED FACTS & INFOGRAPHICS') }}</span>
+                        <span>{{ __('PAGE 03 / 05') }}</span>
                     </div>
 
                     <div>
@@ -612,8 +612,8 @@
                     class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                        <span>{{ $currentIssue['issue_no'] }} · CRITICAL ARGUMENTS</span>
-                        <span>PAGE 04 / 05</span>
+                        <span>{{ $currentIssue['issue_no'] }} · {{ __('CRITICAL ARGUMENTS') }}</span>
+                        <span>{{ __('PAGE 04 / 05') }}</span>
                     </div>
 
                     <div class="max-w-3xl">
@@ -628,7 +628,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="rounded-2xl border-2 border-[#15803D] bg-[#F0FDF4] dark:bg-[#0B2918] dark:border-[#22C55E] p-6 space-y-4">
                             <span class="inline-block px-3 py-1 rounded-full bg-[#15803D] text-white text-xs font-extrabold">
-                                SUPPORTING ARGUMENTS
+                                {{ __('SUPPORTING ARGUMENTS') }}
                             </span>
                             <h4 class="font-display text-xl font-extrabold text-[#14532D] dark:text-[#BBF7D0]">
                                 {{ $p4['for_title'] }}
@@ -642,7 +642,7 @@
 
                         <div class="rounded-2xl border-2 border-[#B91C1C] bg-[#FEF2F2] dark:bg-[#2E1014] dark:border-[#F87171] p-6 space-y-4">
                             <span class="inline-block px-3 py-1 rounded-full bg-[#B91C1C] text-white text-xs font-extrabold">
-                                COUNTERARGUMENTS &amp; LIMITS
+                                {{ __('COUNTERARGUMENTS & LIMITS') }}
                             </span>
                             <h4 class="font-display text-xl font-extrabold text-[#7F1D1D] dark:text-[#FECACA]">
                                 {{ $p4['against_title'] }}
@@ -657,7 +657,7 @@
 
                     <div class="rounded-2xl bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452] p-6">
                         <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                            EDITORIAL TAKEAWAY
+                            {{ __('EDITORIAL TAKEAWAY') }}
                         </p>
                         <p class="mt-1.5 font-display text-base sm:text-lg font-bold text-[#141418] dark:text-[#F5F5F7]">
                             {{ $p4['verdict'] }}
@@ -673,8 +673,8 @@
                     class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
-                        <span>{{ $currentIssue['issue_no'] }} · PRACTICAL GUIDE, QUIZ &amp; PNG AWARD</span>
-                        <span>PAGE 05 / 05</span>
+                        <span>{{ $currentIssue['issue_no'] }} · {{ __('PRACTICAL GUIDE, QUIZ & PNG AWARD') }}</span>
+                        <span>{{ __('PAGE 05 / 05') }}</span>
                     </div>
 
                     <div>
@@ -706,10 +706,10 @@
                     <div id="mag-quiz-award" class="no-print rounded-3xl bg-[#ECE4FF] dark:bg-[#241E3D] p-5 sm:p-7 space-y-5 scroll-mt-24">
                         <div>
                             <span class="inline-block px-3 py-0.5 rounded-full bg-[#5B32F0] text-white text-xs font-extrabold">
-                                {{ $currentIssue['issue_no'] }} · COMPREHENSION CHECK
+                                {{ $currentIssue['issue_no'] }} · {{ __('COMPREHENSION CHECK') }}
                             </span>
                             <h4 class="font-display mt-2 text-xl sm:text-2xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
-                                Answer All 4 Questions to Unlock Your {{ $currentIssue['issue_no'] }} PNG Certificate
+                                {{ __('Answer All 4 Questions to Unlock Your :issue PNG Certificate', ['issue' => $currentIssue['issue_no']]) }}
                             </h4>
                         </div>
 
@@ -757,7 +757,7 @@
                                 role="status"
                                 aria-live="polite"
                                 class="text-sm font-extrabold text-[#3B1D9E] dark:text-[#DDD6FE]"
-                                x-text="`Score: ${quizScore()} / 4 correct! (Key: {{ $p5['key_summary'] }})`"
+                                x-text="`${@js(__('Score:'))} ${quizScore()} / 4 ${@js(__('correct!'))} (${@js(__('Key:'))} ${@js($p5['key_summary'])})`"
                             ></p>
                         </div>
 
@@ -779,7 +779,7 @@
                                     </h5>
 
                                     <p class="text-xs sm:text-sm text-[#4A4A55] dark:text-[#C8C6D4]">
-                                        Enter your name below to personalize and download your high-resolution PNG certificate for this AI E-Magazine edition.
+                                        {{ __('Enter your name below to personalize and download your high-resolution PNG certificate for this AI E-Magazine edition.') }}
                                     </p>
 
                                     <div>
@@ -839,7 +839,7 @@
 
                     <div class="rounded-2xl bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452] p-6 space-y-3">
                         <h4 class="font-display text-base sm:text-lg font-extrabold text-[#141418] dark:text-[#F5F5F7]">
-                            References &amp; Reliable Sources ({{ $currentIssue['issue_no'] }})
+                            {{ __('References & Reliable Sources') }} ({{ $currentIssue['issue_no'] }})
                         </h4>
                         <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-[#3F3F46] dark:text-[#D4D2DF]">
                             @foreach($p5['sources'] as $srcLine)
@@ -860,8 +860,8 @@
                         &larr; {{ __('Previous Page') }}
                     </button>
 
-                    <span class="font-display text-sm font-extrabold text-[#5B32F0] dark:text-[#C4B5FD]" x-text="`{{ $currentIssue['issue_no'] }} · Page ${page} of 5`">
-                        {{ $currentIssue['issue_no'] }} · Page 1 of 5
+                    <span class="font-display text-sm font-extrabold text-[#5B32F0] dark:text-[#C4B5FD]" x-text="`${@js($currentIssue['issue_no'])} · ${@js(__('Page'))} ${page} ${@js(__('of 5'))}`">
+                        {{ $currentIssue['issue_no'] }} · {{ __('Page') }} 1 {{ __('of 5') }}
                     </span>
 
                     <button
@@ -994,9 +994,9 @@
                     type="button"
                     @click="setPage(activeIndex() + 1, true)"
                     class="inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-[#5B32F0] text-white dark:bg-[#A78BFA] dark:text-[#141418] text-sm font-bold cursor-pointer"
-                    x-text="`Open Page 0${activeIndex() + 1} in Reader`"
+                    x-text="`${@js(__('Open Page'))} 0${activeIndex() + 1} ${@js(__('in Reader'))}`"
                 >
-                    Open Page 01 in Reader
+                    {{ __('Open Page') }} 01 {{ __('in Reader') }}
                 </button>
             </div>
         </section>

@@ -420,6 +420,14 @@ html.dark {
     color: var(--n-fg-covered);
 }
 
+.nimbus-nav:not([data-ready="true"]) .nimbus-item[data-covered="true"] {
+    background-color: #5B32F0;
+}
+
+.nimbus-nav[data-tone="dark"]:not([data-ready="true"]) .nimbus-item[data-covered="true"] {
+    background-color: #A78BFA;
+}
+
 .nv-ico {
     position: relative;
     display: inline-flex;

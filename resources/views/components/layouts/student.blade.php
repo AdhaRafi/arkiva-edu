@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ isset($title) ? $title.' | '.config('app.name', 'Arkiva Edu') : config('app.name', 'Arkiva Edu').' · AI Learning E-Magazine' }}</title>
+    <title>{{ isset($title) ? $title.' | '.config('app.name', 'Arkiva Edu') : config('app.name', 'Arkiva Edu').' · '.__('AI Learning E-Magazine') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,11 @@
     </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @livewireStyles
+    @if(config('app.static_export'))
+        <style>[x-cloak="x-cloak"],[x-cloak=""] { display: none !important; }</style>
+    @else
+        @livewireStyles
+    @endif
 </head>
 <body
     class="min-h-full flex flex-col bg-white text-[#141418] dark:bg-[#131218] dark:text-[#F5F5F7] antialiased"
@@ -284,8 +288,8 @@
                 </div>
 
                 <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#52525B] dark:text-[#C4C2CE]">
-                    <p>&copy; {{ date('Y') }} {{ config('app.name', 'Arkiva Edu') }}. 4 Editions · 20 Interactive Magazine Pages.</p>
-                    <p>Sources cited: UNESCO, Pew Research Center, World Economic Forum, NeurIPS &amp; Educational Researcher.</p>
+                    <p>&copy; {{ date('Y') }} {{ config('app.name', 'Arkiva Edu') }}. {{ __('4 Editions · 20 Interactive Magazine Pages.') }}</p>
+                    <p>{{ __('Sources cited: UNESCO, Pew Research Center, World Economic Forum, NeurIPS & Educational Researcher.') }}</p>
                 </div>
             </div>
         </div>
@@ -428,6 +432,10 @@
         </div>
     </div>
 
-    @livewireScripts
+    @if(config('app.static_export'))
+        <script src="{{ rtrim((string) config('app.static_base', ''), '/') }}/vendor/livewire/livewire.min.js" data-navigate-once="true"></script>
+    @else
+        @livewireScripts
+    @endif
 </body>
 </html>
