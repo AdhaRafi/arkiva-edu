@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="">
+    <title>ISSUE 02 · How AI Helps Students Learn: Study Partner, Not a Shortcut | Arkiva Edu</title>
+    <link rel="icon" type="image/png" href="/arkiva-edu/favicon.png">
+    <link rel="shortcut icon" href="/arkiva-edu/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <link rel="preload" as="style" href="/arkiva-edu/build/assets/app-DkLbmqwG.css" /><link rel="modulepreload" as="script" href="/arkiva-edu/build/assets/app-A4locldI.js" /><link rel="stylesheet" href="/arkiva-edu/build/assets/app-DkLbmqwG.css" data-navigate-track="reload" /><script type="module" src="/arkiva-edu/build/assets/app-A4locldI.js" data-navigate-track="reload"></script>            <style>[x-cloak="x-cloak"],[x-cloak=""] { display: none !important; }</style>
+    </head>
+<body
+    class="min-h-full flex flex-col bg-white text-[#141418] dark:bg-[#131218] dark:text-[#F5F5F7] antialiased"
+    x-data="{
+        menuOpen: false,
+        fabOpen: false,
+        darkMode: document.documentElement.classList.contains('dark'),
+        toggleTheme() {
+            this.darkMode = !this.darkMode;
+            document.documentElement.classList.toggle('dark', this.darkMode);
+            localStorage.setItem('theme', this.darkMode ? 'dark' : 'light');
+        },
+        jumpMagPage(p) {
+            this.menuOpen = false;
+            this.fabOpen = false;
+            window.dispatchEvent(new CustomEvent('mag-goto', { detail: p }));
+        },
+        triggerMagPrint() {
+            this.menuOpen = false;
+            this.fabOpen = false;
+            window.dispatchEvent(new CustomEvent('mag-print'));
+        }
+    }"
+    @keydown.escape.window="menuOpen = false; fabOpen = false"
+>
+    <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:min-h-11 focus:px-5 focus:py-2.5 focus:rounded-full focus:bg-[#5B32F0] focus:text-white font-semibold"
+    >
+        Skip to main content
+    </a>
+
+    
+    <header class="bg-[#FAF5EC] dark:bg-[#1A1822] border-b border-[#EFE6D8] dark:border-[#2C2838] sticky top-0 z-50 overflow-x-clip">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 lg:py-0 lg:h-18 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2 gap-x-3">
+            <a
+                href="/arkiva-edu/"
+                @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 0, href: $el.href, scrollReader: false } })); }"
+                class="order-1 inline-flex items-center gap-2.5 min-h-11 px-1 shrink-0"
+            >
+                <img
+                    src="/arkiva-edu/images/arkiva-logo-icon.png"
+                    alt=""
+                    width="44"
+                    height="42"
+                    class="h-10 sm:h-11 w-auto object-contain dark:bg-[#FAF5EC] dark:p-1 dark:rounded-xl"
+                >
+                <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-none">
+                    <span class="text-[#3E1959] dark:text-[#EDE9FE]">Arkiva</span><span class="ml-1 text-[#C82E29] dark:text-[#FB7185]">Edu</span>                </span>
+            </a>
+
+            <div class="order-3 w-full flex justify-center lg:order-2 lg:w-auto">
+                <nav
+                    x-data="liquidNavbar({ items: JSON.parse('[{\u0022slug\u0022:\u0022ai-foundations\u0022,\u0022label\u0022:\u002201 · How AI Works\u0022,\u0022short\u0022:\u002201\u0022,\u0022href\u0022:\u0022\\\/arkiva-edu\\\/\u0022,\u0022fx\u0022:\u0022glow\u0022},{\u0022slug\u0022:\u0022ai-for-students\u0022,\u0022label\u0022:\u002202 · AI for Study\u0022,\u0022short\u0022:\u002202\u0022,\u0022href\u0022:\u0022\\\/arkiva-edu\\\/magazine\\\/ai-for-students\\\/\u0022,\u0022fx\u0022:\u0022spin\u0022},{\u0022slug\u0022:\u0022prompt-engineering\u0022,\u0022label\u0022:\u002203 · Prompt Craft\u0022,\u0022short\u0022:\u002203\u0022,\u0022href\u0022:\u0022\\\/arkiva-edu\\\/magazine\\\/prompt-engineering\\\/\u0022,\u0022fx\u0022:\u0022plane\u0022},{\u0022slug\u0022:\u0022ai-ethics-future\u0022,\u0022label\u0022:\u002204 · Ethics \\u0026 Jobs\u0022,\u0022short\u0022:\u002204\u0022,\u0022href\u0022:\u0022\\\/arkiva-edu\\\/magazine\\\/ai-ethics-future\\\/\u0022,\u0022fx\u0022:\u0022drop\u0022}]'), initialActive: 1 })"
+                    class="nimbus-nav"
+                    :data-tone="tone"
+                    :data-gl="glMode"
+                    aria-label="Main navigation"
+                    @keydown="onKeyDown($event)"
+                >
+                    <canvas class="nimbus-water" x-ref="waterCanvas" aria-hidden="true"></canvas>
+                    <span class="nimbus-drop" x-ref="fallbackDrop" aria-hidden="true"></span>
+
+                                            <a
+                            href="/arkiva-edu/"
+                            class="nimbus-item"
+                            data-covered="false"
+                            :aria-current="current === 0 ? 'page' : null"
+                            aria-label="01 · How AI Works"
+                            @click="onItemClick($event, 0)"
+                        >
+                            <span class="nv-ico" aria-hidden="true">
+                                                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3.5 11.2 12 4l8.5 7.2" />
+                                        <path d="M6 9.6V20h12V9.6" />
+                                        <path class="nv-door" d="M10 20v-5h4v5Z" />
+                                    </svg>
+                                                            </span>
+                            <span class="nimbus-label hidden md:inline">01 · How AI Works</span>
+                            <span class="nimbus-label md:hidden">01</span>
+                        </a>
+                                            <a
+                            href="/arkiva-edu/magazine/ai-for-students/"
+                            class="nimbus-item"
+                            data-covered="true"
+                            :aria-current="current === 1 ? 'page' : null"
+                            aria-label="02 · AI for Study"
+                            @click="onItemClick($event, 1)"
+                        >
+                            <span class="nv-ico" aria-hidden="true">
+                                                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="8.5" />
+                                        <path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17" />
+                                    </svg>
+                                                            </span>
+                            <span class="nimbus-label hidden md:inline">02 · AI for Study</span>
+                            <span class="nimbus-label md:hidden">02</span>
+                        </a>
+                                            <a
+                            href="/arkiva-edu/magazine/prompt-engineering/"
+                            class="nimbus-item"
+                            data-covered="false"
+                            :aria-current="current === 2 ? 'page' : null"
+                            aria-label="03 · Prompt Craft"
+                            @click="onItemClick($event, 2)"
+                        >
+                            <span class="nv-ico" aria-hidden="true">
+                                                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 12.2 3.6 5.4l2.7 6.8-2.7 6.4L21 12.2Zm-14.7 0H13" />
+                                    </svg>
+                                                            </span>
+                            <span class="nimbus-label hidden md:inline">03 · Prompt Craft</span>
+                            <span class="nimbus-label md:hidden">03</span>
+                        </a>
+                                            <a
+                            href="/arkiva-edu/magazine/ai-ethics-future/"
+                            class="nimbus-item"
+                            data-covered="false"
+                            :aria-current="current === 3 ? 'page' : null"
+                            aria-label="04 · Ethics &amp; Jobs"
+                            @click="onItemClick($event, 3)"
+                        >
+                            <span class="nv-ico" aria-hidden="true">
+                                                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 3.5s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5Z" />
+                                    </svg>
+                                                            </span>
+                            <span class="nimbus-label hidden md:inline">04 · Ethics &amp; Jobs</span>
+                            <span class="nimbus-label md:hidden">04</span>
+                        </a>
+                                    </nav>
+            </div>
+
+            <div class="order-2 lg:order-3 flex items-center gap-2 shrink-0">
+                <button
+                    type="button"
+                    @click="toggleTheme()"
+                    :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+                    class="relative flex h-11 w-11 items-center justify-center rounded-full text-[#141418] dark:text-[#F5F5F7] hover:bg-[#EFE6D8]/80 dark:hover:bg-white/10 transition-colors overflow-hidden cursor-pointer"
+                >
+                    <span class="sr-only" x-text="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">Switch to dark mode</span>
+                    <svg
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="absolute h-5 w-5 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] scale-100 translate-y-0 opacity-100 dark:scale-50 dark:translate-y-5 dark:opacity-0"
+                    >
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                    </svg>
+                    <svg
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="absolute h-5 w-5 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] scale-50 translate-y-5 opacity-0 dark:scale-100 dark:translate-y-0 dark:opacity-100"
+                    >
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    @click="triggerMagPrint()"
+                    aria-label="Print / PDF"
+                    class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-3 sm:px-4 rounded-full bg-[#5B32F0] text-white dark:bg-[#A78BFA] dark:text-[#141418] text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer"
+                >
+                    <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                    <span class="hidden sm:inline">Print / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="relative z-0 isolate flex-1">
+        <div
+        x-data="{
+            page: 1,
+            totalPages: 5,
+            showAllPages: false,
+            correctKey: JSON.parse('{\u0022q1\u0022:\u0022b\u0022,\u0022q2\u0022:\u0022c\u0022,\u0022q3\u0022:\u0022b\u0022,\u0022q4\u0022:\u0022a\u0022}'),
+            quizAnswers: { q1: '', q2: '', q3: '', q4: '' },
+            quizError: '',
+            quizSubmitted: false,
+            setPage(n, scrollReader = true) {
+                this.showAllPages = false;
+                this.page = Math.max(1, Math.min(this.totalPages, n));
+                if (scrollReader) {
+                    this.$nextTick(() => {
+                        document.getElementById('magazine-reader')?.scrollIntoView({ behavior: 'smooth' });
+                    });
+                }
+            },
+            stepPage(delta) {
+                if (this.showAllPages) return;
+                this.setPage(this.page + delta, true);
+            },
+            printMagazine() {
+                this.showAllPages = true;
+                this.$nextTick(() => window.print());
+            },
+            submitQuiz() {
+                if (!this.quizAnswers.q1 || !this.quizAnswers.q2 || !this.quizAnswers.q3 || !this.quizAnswers.q4) {
+                    this.quizError = 'Please answer all 4 questions first to unlock this issue PNG Award.';
+                    return;
+                }
+                this.quizError = '';
+                this.quizSubmitted = true;
+            },
+            resetQuiz() {
+                this.quizAnswers = { q1: '', q2: '', q3: '', q4: '' };
+                this.quizError = '';
+                this.quizSubmitted = false;
+            },
+            quizScore() {
+                let s = 0;
+                if (this.quizAnswers.q1 === this.correctKey.q1) s++;
+                if (this.quizAnswers.q2 === this.correctKey.q2) s++;
+                if (this.quizAnswers.q3 === this.correctKey.q3) s++;
+                if (this.quizAnswers.q4 === this.correctKey.q4) s++;
+                return s;
+            }
+        }"
+        @mag-goto.window="setPage($event.detail, true)"
+        @mag-print.window="printMagazine()"
+        @keydown.right.window="if (!['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) stepPage(1)"
+        @keydown.left.window="if (!['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) stepPage(-1)"
+    >
+        
+        
+        
+        <section class="no-print relative bg-[#FAF5EC] dark:bg-[#1A1822] overflow-hidden pt-8 sm:pt-12 pb-12 sm:pb-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                        ARKIVA EDU · INTERACTIVE ENGLISH AI MAGAZINE LIBRARY · 4 EDITIONS
+                    </p>
+                    <h1 class="font-display mt-2 font-extrabold tracking-[-0.025em] text-[#141418] dark:text-[#F5F5F7] leading-[1.1]" style="font-size: clamp(2rem, 4.4vw, 3.35rem);">
+                        Learn Artificial Intelligence Through Interactive English E-Magazines
+                    </h1>
+                    <p class="mt-3.5 text-sm sm:text-base font-medium text-[#4A4A55] dark:text-[#C8C6D4]">
+                        Pick any of the 4 five-page magazine editions below to explore how AI works, build English tech vocabulary, study verified research infographics, and earn a downloadable PNG certificate for every edition you complete.
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <a
+                            href="#magazine-reader"
+                            @click.prevent="setPage(1, true)"
+                            class="inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-[#5B32F0] text-white dark:bg-[#A78BFA] dark:text-[#141418] text-sm font-bold hover:-translate-y-0.5 transition-transform duration-150"
+                        >
+                            Read ISSUE 02 (5 Pages)
+                        </a>
+                        <a
+                            href="#mag-quiz-award"
+                            @click.prevent="setPage(5, false); setTimeout(() => document.getElementById('mag-quiz-award')?.scrollIntoView({ behavior: 'smooth' }), 120)"
+                            class="inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-white dark:bg-[#242130] border border-[#6D5CE7] dark:border-[#A78BFA] text-[#5B32F0] dark:text-[#DDD6FE] text-sm font-bold hover:bg-[#ECE4FF]/50 transition-colors"
+                        >
+                            Take Quiz &amp; Claim PNG Award
+                        </a>
+                    </div>
+                </div>
+
+                
+                <div
+                    role="navigation"
+                    aria-label="Choose an AI Digital Magazine edition"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch"
+                >
+                                                                    <a
+                            href="/arkiva-edu/#magazine-reader"
+                            id="issue-card-ai-foundations"
+                                                        @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 0, href: $el.href, scrollReader: true } })); }"
+                            class="group relative flex flex-col items-center text-center w-full max-w-sm mx-auto sm:max-w-none rounded-[20px] px-4 sm:px-5 pt-4 pb-0 text-white overflow-hidden transition-all duration-300 bg-[#3F21B5] dark:bg-[#311B8F] ring-1 ring-white/15 hover:bg-[#4B28D2] dark:hover:bg-[#3E23B0] hover:-translate-y-1 shadow-lg"
+                        >
+                            <svg aria-hidden="true" class="pointer-events-none absolute -top-8 -right-8 w-32 h-32 text-white/10" viewBox="0 0 140 140" fill="none">
+                                <circle cx="70" cy="70" r="64" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="46" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="28" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                            <div
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 opacity-30"
+                                style="background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.25px, transparent 1.25px); background-size: 14px 14px;"
+                            ></div>
+
+                            <div class="relative z-10 w-full rounded-xl bg-[#E8EEFF] py-2 px-3 flex items-center justify-center gap-1.5 shadow-xs">
+                                <span class="font-display text-base sm:text-lg font-extrabold text-[#172554] tracking-tight">
+                                    Issue 01
+                                </span>
+                                                            </div>
+
+                            <p class="relative z-10 mt-3 text-xs font-semibold text-white/95">
+                                (5 Pages · AI Basics)
+                            </p>
+
+                            <p class="relative z-10 mt-1.5 font-display text-xs sm:text-sm font-extrabold tracking-[0.02em] text-white leading-snug">
+                                HOW AI ACTUALLY WORKS
+                            </p>
+
+                            <p class="relative z-10 mt-2.5 text-xs font-medium leading-[1.58] text-white/95">
+                                Learn what happens inside Large Language Models, from word tokens and neural weights to the 2017 Transformer breakthrough.
+                            </p>
+
+                            <div class="relative z-10 mt-auto pt-2 -mx-3 w-[calc(100%+1.5rem)] flex justify-center items-end">
+                                <img
+                                    src="/arkiva-edu/images/cards/mag_data_cutout.png?v=2"
+                                    alt="High school student holding an open laptop"
+                                    width="360"
+                                    height="520"
+                                    class="w-auto h-46 sm:h-50 object-contain object-bottom block select-none origin-bottom transition-transform duration-300 ease-out group-hover:scale-105"
+                                >
+                            </div>
+                        </a>
+                                                                    <a
+                            href="/arkiva-edu/magazine/ai-for-students/#magazine-reader"
+                            id="issue-card-ai-for-students"
+                             aria-current="page"                             @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 1, href: $el.href, scrollReader: true } })); }"
+                            class="group relative flex flex-col items-center text-center w-full max-w-sm mx-auto sm:max-w-none rounded-[20px] px-4 sm:px-5 pt-4 pb-0 text-white overflow-hidden transition-all duration-300 bg-[#5B32F0] dark:bg-[#552EE6] ring-4 ring-[#C82E29] dark:ring-[#FB7185] shadow-[0_20px_42px_rgba(74,37,212,0.34)] -translate-y-1.5"
+                        >
+                            <svg aria-hidden="true" class="pointer-events-none absolute -top-8 -right-8 w-32 h-32 text-white/10" viewBox="0 0 140 140" fill="none">
+                                <circle cx="70" cy="70" r="64" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="46" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="28" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                            <div
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 opacity-30"
+                                style="background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.25px, transparent 1.25px); background-size: 14px 14px;"
+                            ></div>
+
+                            <div class="relative z-10 w-full rounded-xl bg-[#E8EEFF] py-2 px-3 flex items-center justify-center gap-1.5 shadow-xs">
+                                <span class="font-display text-base sm:text-lg font-extrabold text-[#172554] tracking-tight">
+                                    Issue 02
+                                </span>
+                                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#5B32F0] text-white text-[10px] font-bold tracking-normal">
+                                        &#10003; Reading
+                                    </span>
+                                                            </div>
+
+                            <p class="relative z-10 mt-3 text-xs font-semibold text-white/95">
+                                (5 Pages · Study Habits)
+                            </p>
+
+                            <p class="relative z-10 mt-1.5 font-display text-xs sm:text-sm font-extrabold tracking-[0.02em] text-white leading-snug">
+                                HOW AI HELPS STUDENTS LEARN
+                            </p>
+
+                            <p class="relative z-10 mt-2.5 text-xs font-medium leading-[1.58] text-white/95">
+                                Discover personalized 24/7 tutoring, UNESCO and Pew teen adoption data, and how to study with AI without losing sharp thinking.
+                            </p>
+
+                            <div class="relative z-10 mt-auto pt-2 -mx-3 w-[calc(100%+1.5rem)] flex justify-center items-end">
+                                <img
+                                    src="/arkiva-edu/images/cards/mag_tutor_cutout.png?v=2"
+                                    alt="High school girl holding an open colorful study notebook"
+                                    width="360"
+                                    height="520"
+                                    class="w-auto h-46 sm:h-50 object-contain object-bottom block select-none origin-bottom transition-transform duration-300 ease-out group-hover:scale-105"
+                                >
+                            </div>
+                        </a>
+                                                                    <a
+                            href="/arkiva-edu/magazine/prompt-engineering/#magazine-reader"
+                            id="issue-card-prompt-engineering"
+                                                        @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 2, href: $el.href, scrollReader: true } })); }"
+                            class="group relative flex flex-col items-center text-center w-full max-w-sm mx-auto sm:max-w-none rounded-[20px] px-4 sm:px-5 pt-4 pb-0 text-white overflow-hidden transition-all duration-300 bg-[#3F21B5] dark:bg-[#311B8F] ring-1 ring-white/15 hover:bg-[#4B28D2] dark:hover:bg-[#3E23B0] hover:-translate-y-1 shadow-lg"
+                        >
+                            <svg aria-hidden="true" class="pointer-events-none absolute -top-8 -right-8 w-32 h-32 text-white/10" viewBox="0 0 140 140" fill="none">
+                                <circle cx="70" cy="70" r="64" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="46" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="28" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                            <div
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 opacity-30"
+                                style="background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.25px, transparent 1.25px); background-size: 14px 14px;"
+                            ></div>
+
+                            <div class="relative z-10 w-full rounded-xl bg-[#E8EEFF] py-2 px-3 flex items-center justify-center gap-1.5 shadow-xs">
+                                <span class="font-display text-base sm:text-lg font-extrabold text-[#172554] tracking-tight">
+                                    Issue 03
+                                </span>
+                                                            </div>
+
+                            <p class="relative z-10 mt-3 text-xs font-semibold text-white/95">
+                                (5 Pages · English Prompts)
+                            </p>
+
+                            <p class="relative z-10 mt-1.5 font-display text-xs sm:text-sm font-extrabold tracking-[0.02em] text-white leading-snug">
+                                ENGLISH PROMPT ENGINEERING
+                            </p>
+
+                            <p class="relative z-10 mt-2.5 text-xs font-medium leading-[1.58] text-white/95">
+                                Master Zero-Shot, Few-Shot, and Chain-of-Thought prompting in English to get clearer explanations and sharpen your own writing.
+                            </p>
+
+                            <div class="relative z-10 mt-auto pt-2 -mx-3 w-[calc(100%+1.5rem)] flex justify-center items-end">
+                                <img
+                                    src="/arkiva-edu/images/cards/mag_prompt_cutout.png?v=2"
+                                    alt="Indonesian senior high school student with glasses holding a prompt bubble card and tablet"
+                                    width="360"
+                                    height="520"
+                                    class="w-auto h-46 sm:h-50 object-contain object-bottom block select-none origin-bottom transition-transform duration-300 ease-out group-hover:scale-105"
+                                >
+                            </div>
+                        </a>
+                                                                    <a
+                            href="/arkiva-edu/magazine/ai-ethics-future/#magazine-reader"
+                            id="issue-card-ai-ethics-future"
+                                                        @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 3, href: $el.href, scrollReader: true } })); }"
+                            class="group relative flex flex-col items-center text-center w-full max-w-sm mx-auto sm:max-w-none rounded-[20px] px-4 sm:px-5 pt-4 pb-0 text-white overflow-hidden transition-all duration-300 bg-[#3F21B5] dark:bg-[#311B8F] ring-1 ring-white/15 hover:bg-[#4B28D2] dark:hover:bg-[#3E23B0] hover:-translate-y-1 shadow-lg"
+                        >
+                            <svg aria-hidden="true" class="pointer-events-none absolute -top-8 -right-8 w-32 h-32 text-white/10" viewBox="0 0 140 140" fill="none">
+                                <circle cx="70" cy="70" r="64" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="46" stroke="currentColor" stroke-width="1.5" />
+                                <circle cx="70" cy="70" r="28" stroke="currentColor" stroke-width="1.5" />
+                            </svg>
+                            <div
+                                aria-hidden="true"
+                                class="pointer-events-none absolute inset-x-0 bottom-0 h-20 opacity-30"
+                                style="background-image: radial-gradient(rgba(255, 255, 255, 0.75) 1.25px, transparent 1.25px); background-size: 14px 14px;"
+                            ></div>
+
+                            <div class="relative z-10 w-full rounded-xl bg-[#E8EEFF] py-2 px-3 flex items-center justify-center gap-1.5 shadow-xs">
+                                <span class="font-display text-base sm:text-lg font-extrabold text-[#172554] tracking-tight">
+                                    Issue 04
+                                </span>
+                                                            </div>
+
+                            <p class="relative z-10 mt-3 text-xs font-semibold text-white/95">
+                                (5 Pages · Ethics &amp; Careers)
+                            </p>
+
+                            <p class="relative z-10 mt-1.5 font-display text-xs sm:text-sm font-extrabold tracking-[0.02em] text-white leading-snug">
+                                AI ETHICS &amp; FUTURE CAREERS
+                            </p>
+
+                            <p class="relative z-10 mt-2.5 text-xs font-medium leading-[1.58] text-white/95">
+                                Examine algorithmic bias, deepfake safety, data privacy, and World Economic Forum 2025 projections for future tech careers.
+                            </p>
+
+                            <div class="relative z-10 mt-auto pt-2 -mx-3 w-[calc(100%+1.5rem)] flex justify-center items-end">
+                                <img
+                                    src="/arkiva-edu/images/cards/mag_debate_cutout.png?v=2"
+                                    alt="High school student holding green and coral note cards"
+                                    width="360"
+                                    height="520"
+                                    class="w-auto h-46 sm:h-50 object-contain object-bottom block select-none origin-bottom transition-transform duration-300 ease-out group-hover:scale-105"
+                                >
+                            </div>
+                        </a>
+                                    </div>
+            </div>
+        </section>
+
+        
+        <div class="no-print w-full overflow-hidden leading-none bg-white dark:bg-[#131218]" aria-hidden="true">
+            <svg class="w-full h-6 sm:h-8 text-[#FAF5EC] dark:text-[#1A1822] block" viewBox="0 0 1440 48" preserveAspectRatio="none" fill="currentColor">
+                <path d="M0,0 L1440,0 L1440,22 Q1410,48 1380,22 T1320,22 T1260,22 T1200,22 T1140,22 T1080,22 T1020,22 T960,22 T900,22 T840,22 T780,22 T720,22 T660,22 T600,22 T540,22 T480,22 T420,22 T360,22 T300,22 T240,22 T180,22 T120,22 T60,22 T0,22 Z" />
+            </svg>
+        </div>
+
+        
+        
+        
+        <section id="magazine-reader" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-6 scroll-mt-20">
+            <div class="no-print rounded-2xl bg-[#FAF5EC] dark:bg-[#1A1822] border border-[#E5DAC8] dark:border-[#312C45] p-4 sm:p-5 mb-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45]">
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                            NOW READING · ISSUE 02 OF 04 (5 PAGES)
+                        </p>
+                        <h2 class="font-display text-lg sm:text-xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                            How AI Helps Students Learn: Study Partner, Not a Shortcut
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            @click="showAllPages = !showAllPages"
+                            class="inline-flex items-center justify-center min-h-11 px-4 rounded-full border border-[#6D5CE7] dark:border-[#A78BFA] bg-white dark:bg-[#242130] text-xs sm:text-sm font-bold text-[#141418] dark:text-[#F5F5F7] cursor-pointer"
+                            x-text="showAllPages ? 'Single Page View' : 'Read All 5 Pages'"
+                        >
+                            Read All 5 Pages
+                        </button>
+
+                        <button
+                            type="button"
+                            @click="printMagazine()"
+                            class="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-full bg-[#5B32F0] text-white dark:bg-[#A78BFA] dark:text-[#141418] text-xs sm:text-sm font-bold cursor-pointer"
+                        >
+                            <span>Print / Save PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    role="tablist"
+                    aria-label="Digital magazine pages"
+                    class="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2"
+                >
+                                                                <button
+                            type="button"
+                            role="tab"
+                            id="mag-tab-1"
+                            :aria-selected="(!showAllPages && page === 1).toString()"
+                            @click="setPage(1, false)"
+                            :class="(!showAllPages && page === 1)
+                                ? 'bg-[#5B32F0] text-white shadow-sm'
+                                : 'bg-white dark:bg-[#242130] text-[#141418] dark:text-[#F5F5F7] border border-[#DFD5C5] dark:border-[#342F49] hover:border-[#5B32F0]'"
+                            class="inline-flex items-center justify-center min-h-11 px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer text-center"
+                        >
+                            01 · Cover &amp; Vocab
+                        </button>
+                                            <button
+                            type="button"
+                            role="tab"
+                            id="mag-tab-2"
+                            :aria-selected="(!showAllPages && page === 2).toString()"
+                            @click="setPage(2, false)"
+                            :class="(!showAllPages && page === 2)
+                                ? 'bg-[#5B32F0] text-white shadow-sm'
+                                : 'bg-white dark:bg-[#242130] text-[#141418] dark:text-[#F5F5F7] border border-[#DFD5C5] dark:border-[#342F49] hover:border-[#5B32F0]'"
+                            class="inline-flex items-center justify-center min-h-11 px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer text-center"
+                        >
+                            02 · Explanations
+                        </button>
+                                            <button
+                            type="button"
+                            role="tab"
+                            id="mag-tab-3"
+                            :aria-selected="(!showAllPages && page === 3).toString()"
+                            @click="setPage(3, false)"
+                            :class="(!showAllPages && page === 3)
+                                ? 'bg-[#5B32F0] text-white shadow-sm'
+                                : 'bg-white dark:bg-[#242130] text-[#141418] dark:text-[#F5F5F7] border border-[#DFD5C5] dark:border-[#342F49] hover:border-[#5B32F0]'"
+                            class="inline-flex items-center justify-center min-h-11 px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer text-center"
+                        >
+                            03 · Infographics
+                        </button>
+                                            <button
+                            type="button"
+                            role="tab"
+                            id="mag-tab-4"
+                            :aria-selected="(!showAllPages && page === 4).toString()"
+                            @click="setPage(4, false)"
+                            :class="(!showAllPages && page === 4)
+                                ? 'bg-[#5B32F0] text-white shadow-sm'
+                                : 'bg-white dark:bg-[#242130] text-[#141418] dark:text-[#F5F5F7] border border-[#DFD5C5] dark:border-[#342F49] hover:border-[#5B32F0]'"
+                            class="inline-flex items-center justify-center min-h-11 px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer text-center"
+                        >
+                            04 · Pros &amp; Cons
+                        </button>
+                                            <button
+                            type="button"
+                            role="tab"
+                            id="mag-tab-5"
+                            :aria-selected="(!showAllPages && page === 5).toString()"
+                            @click="setPage(5, false)"
+                            :class="(!showAllPages && page === 5)
+                                ? 'bg-[#5B32F0] text-white shadow-sm'
+                                : 'bg-white dark:bg-[#242130] text-[#141418] dark:text-[#F5F5F7] border border-[#DFD5C5] dark:border-[#342F49] hover:border-[#5B32F0]'"
+                            class="inline-flex items-center justify-center min-h-11 px-3 rounded-xl text-xs sm:text-[13px] font-bold transition-colors cursor-pointer text-center"
+                        >
+                            05 · Quiz &amp; Award
+                        </button>
+                                    </div>
+            </div>
+
+            <div class="space-y-10">
+                
+                <article
+                    x-show="showAllPages || page === 1"
+                    aria-label="Magazine Page 1: Cover, Editorial, and English AI Vocabulary"
+                    class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg"
+                >
+                    <div class="bg-[#4422C5] text-white px-6 sm:px-10 pt-8 pb-0 relative overflow-hidden">
+                        <svg aria-hidden="true" class="pointer-events-none absolute -top-12 -right-12 w-64 h-64 text-white/10" viewBox="0 0 200 200" fill="none">
+                            <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="2" />
+                            <circle cx="100" cy="100" r="65" stroke="currentColor" stroke-width="2" />
+                            <circle cx="100" cy="100" r="40" stroke="currentColor" stroke-width="2" />
+                        </svg>
+
+                        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-white/20 text-xs font-bold tracking-wider uppercase">
+                            <span>ARKIVA EDU · AI Learning E-Magazine</span>
+                            <span>ISSUE 02 · PAGE 01 / 05</span>
+                        </div>
+
+                        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-end pt-5 sm:pt-6">
+                            <div class="md:col-span-7 pb-7 sm:pb-8 space-y-3.5 self-center">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs font-extrabold">
+                                    ISSUE 02 · ARTIFICIAL INTELLIGENCE IN EDUCATION
+                                </span>
+
+                                <h3 class="font-display font-extrabold leading-[1.1] text-white" style="font-size: clamp(1.75rem, 3.3vw, 2.55rem);">
+                                    How AI Helps Students Learn: Study Partner, Not a Shortcut
+                                </h3>
+
+                                <p class="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
+                                    From 24/7 grammar coaching and code debugging hints to instant practice quizzes, discover how AI supports active learning when human curiosity stays in charge.
+                                </p>
+
+                                <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+                                                                            <div class="rounded-xl bg-white/12 p-3 border border-white/15">
+                                            <p class="font-display text-xs font-extrabold text-[#FDE68A]">PAGE 02</p>
+                                            <p class="text-xs font-semibold text-white mt-0.5">24/7 Personal Tutoring</p>
+                                        </div>
+                                                                            <div class="rounded-xl bg-white/12 p-3 border border-white/15">
+                                            <p class="font-display text-xs font-extrabold text-[#FDE68A]">PAGE 03</p>
+                                            <p class="text-xs font-semibold text-white mt-0.5">UNESCO &amp; Pew Data</p>
+                                        </div>
+                                                                            <div class="rounded-xl bg-white/12 p-3 border border-white/15">
+                                            <p class="font-display text-xs font-extrabold text-[#FDE68A]">PAGE 04</p>
+                                            <p class="text-xs font-semibold text-white mt-0.5">Benefits vs. Risks</p>
+                                        </div>
+                                                                            <div class="rounded-xl bg-white/12 p-3 border border-white/15">
+                                            <p class="font-display text-xs font-extrabold text-[#FDE68A]">PAGE 05</p>
+                                            <p class="text-xs font-semibold text-white mt-0.5">Quiz &amp; PNG Award</p>
+                                        </div>
+                                                                    </div>
+                            </div>
+
+                            <div class="md:col-span-5 relative flex justify-center items-end self-end">
+                                <div
+                                    aria-hidden="true"
+                                    class="pointer-events-none absolute bottom-4 w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-white/10 border border-white/15"
+                                ></div>
+                                <img
+                                    src="/arkiva-edu/images/cards/mag_tutor_cutout.png?v=2"
+                                    alt="High school girl holding an open colorful study notebook"
+                                    width="560"
+                                    height="820"
+                                    class="relative z-10 w-auto h-76 sm:h-88 md:h-[365px] lg:h-[395px] max-w-full object-contain object-bottom block select-none drop-shadow-[0_14px_28px_rgba(14,7,45,0.28)]"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-6 space-y-3.5">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                                EDITOR&#039;S INTRODUCTION
+                            </p>
+                            <h4 class="font-display text-xl sm:text-2xl font-extrabold text-[#141418] dark:text-[#F5F5F7] leading-snug">
+                                Why Every Student Needs Digital Wisdom Alongside AI
+                            </h4>
+                            <p class="text-sm sm:text-[15px] text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                Walk into almost any high school study session today, and artificial intelligence is part of the conversation. Students use AI tools to untangle difficult English readings, inspect programming bugs, or quiz themselves before an exam.
+                            </p>
+                            <p class="text-sm sm:text-[15px] text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                Yet having a fast tool is not the same as learning deeply. This issue examines the educational research behind one-to-one tutoring, real teen survey numbers, and habits that strengthen your own mind.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-6 rounded-2xl bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452] p-5 sm:p-6 space-y-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-display text-sm font-extrabold uppercase tracking-wide text-[#5B32F0] dark:text-[#C4B5FD]">
+                                    AI ENGLISH VOCABULARY IN THIS ISSUE
+                                </p>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#ECE4FF] dark:bg-[#352C57] text-[#3B1D9E] dark:text-[#DDD6FE] text-[11px] font-bold">
+                                    4 Key Terms
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                                                    <div class="rounded-xl bg-white dark:bg-[#181624] p-3.5 border border-[#E5DAC8] dark:border-[#342F49]">
+                                        <div class="flex items-baseline justify-between gap-2">
+                                            <p class="font-display text-sm font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                                Formative Feedback
+                                            </p>
+                                            <span class="text-[11px] italic font-semibold text-[#5B32F0] dark:text-[#A78BFA]">
+                                                noun
+                                            </span>
+                                        </div>
+                                        <p class="mt-1 text-xs text-[#52525B] dark:text-[#C4C2CE] leading-relaxed">
+                                            Immediate, ongoing guidance during practice that helps a student fix misunderstandings before a final test.
+                                        </p>
+                                    </div>
+                                                                    <div class="rounded-xl bg-white dark:bg-[#181624] p-3.5 border border-[#E5DAC8] dark:border-[#342F49]">
+                                        <div class="flex items-baseline justify-between gap-2">
+                                            <p class="font-display text-sm font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                                Active Recall
+                                            </p>
+                                            <span class="text-[11px] italic font-semibold text-[#5B32F0] dark:text-[#A78BFA]">
+                                                noun
+                                            </span>
+                                        </div>
+                                        <p class="mt-1 text-xs text-[#52525B] dark:text-[#C4C2CE] leading-relaxed">
+                                            Strengthening memory by actively testing yourself with questions rather than passively re-reading notes.
+                                        </p>
+                                    </div>
+                                                                    <div class="rounded-xl bg-white dark:bg-[#181624] p-3.5 border border-[#E5DAC8] dark:border-[#342F49]">
+                                        <div class="flex items-baseline justify-between gap-2">
+                                            <p class="font-display text-sm font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                                Hallucination
+                                            </p>
+                                            <span class="text-[11px] italic font-semibold text-[#5B32F0] dark:text-[#A78BFA]">
+                                                noun
+                                            </span>
+                                        </div>
+                                        <p class="mt-1 text-xs text-[#52525B] dark:text-[#C4C2CE] leading-relaxed">
+                                            An AI output that sounds fluent and confident but contains invented facts, citations, or incorrect steps.
+                                        </p>
+                                    </div>
+                                                                    <div class="rounded-xl bg-white dark:bg-[#181624] p-3.5 border border-[#E5DAC8] dark:border-[#342F49]">
+                                        <div class="flex items-baseline justify-between gap-2">
+                                            <p class="font-display text-sm font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                                Cognitive Offloading
+                                            </p>
+                                            <span class="text-[11px] italic font-semibold text-[#5B32F0] dark:text-[#A78BFA]">
+                                                noun
+                                            </span>
+                                        </div>
+                                        <p class="mt-1 text-xs text-[#52525B] dark:text-[#C4C2CE] leading-relaxed">
+                                            Handing mental effort over to an external tool; helpful for routine tasks, harmful when it replaces core thinking.
+                                        </p>
+                                    </div>
+                                                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article
+                    x-show="showAllPages || page === 2"
+                    style="display: none;"
+                    aria-label="Magazine Page 2: Explanations and Mechanisms"
+                    class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
+                >
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                        <span>ISSUE 02 · DEEP-DIVE EXPLANATION</span>
+                        <span>PAGE 02 / 05</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#141418] dark:text-[#F5F5F7] leading-tight">
+                                Solving the One-to-One Feedback Gap in Busy Classrooms
+                            </h3>
+                            <p class="text-sm sm:text-[15px] text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                In 1984, educational psychologist Benjamin Bloom published a landmark study known as &quot;The 2 Sigma Problem.&quot; Bloom found that students who received individualized one-to-one tutoring outperformed roughly 98% of students taught in a conventional 1:30 classroom.
+                            </p>
+                            <p class="text-sm sm:text-[15px] text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                Schools cannot assign a personal human tutor to every student late at night before an exam. Thoughtfully used AI study coaches help narrow this feedback gap by offering patient, step-by-step explanations whenever a learner gets stuck.
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 rounded-2xl overflow-hidden bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452]">
+                            <img
+                                src="/arkiva-edu/images/magazine/iss2_c2_mentoring.jpg"
+                                alt="Mentor guiding a student one-on-one at a laptop"
+                                width="600"
+                                height="360"
+                                class="w-full h-48 object-cover"
+                            >
+                            <div class="p-4">
+                                <p class="font-display text-sm font-bold text-[#141418] dark:text-[#F5F5F7]">
+                                    Patience Without Classroom Anxiety
+                                </p>
+                                <p class="mt-1 text-xs text-[#52525B] dark:text-[#C4C2CE]">
+                                    Shy learners often hesitate to ask basic questions in front of peers. An AI study coach can re-explain the same grammar rule five ways without judgment.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-display text-lg sm:text-xl font-extrabold text-[#141418] dark:text-[#F5F5F7] mb-4">
+                            Four Practical Ways AI Helps Students Master Difficult Subjects
+                        </h4>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                            <div class="rounded-2xl border p-5 bg-[#EEF9EB] dark:bg-[#162619] border-[#C6E9BE] dark:border-[#25442B]">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#14532D] text-white">
+                                        01 · Step-by-Step Simplification
+                                    </span>
+                                    <p class="font-display mt-2.5 text-base font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                        Breaking Complex Topics into Everyday Analogies
+                                    </p>
+                                    <p class="mt-1.5 text-xs sm:text-sm text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                        Students can ask AI to explain tough concepts like network protocols or English conditional sentences with simple analogies first, then graduate to textbook definitions.
+                                    </p>
+                                </div>
+                                                            <div class="rounded-2xl border p-5 bg-[#EAF3FA] dark:bg-[#142230] border-[#BFE0F5] dark:border-[#243E57]">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1E3A8A] text-white">
+                                        02 · Language &amp; Writing Coach
+                                    </span>
+                                    <p class="font-display mt-2.5 text-base font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                        Instant Grammar, Vocabulary, and Tone Feedback
+                                    </p>
+                                    <p class="mt-1.5 text-xs sm:text-sm text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                        English learners can check formal emails or speech drafts, get immediate feedback on verb tense and politeness, and learn why each revision improves clarity.
+                                    </p>
+                                </div>
+                                                            <div class="rounded-2xl border p-5 bg-[#ECE4FF] dark:bg-[#231D3A] border-[#D4C4FC] dark:border-[#3D3363]">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#4422C5] text-white">
+                                        03 · Active Recall Generator
+                                    </span>
+                                    <p class="font-display mt-2.5 text-base font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                        Turning Class Notes into Practice Quizzes
+                                    </p>
+                                    <p class="mt-1.5 text-xs sm:text-sm text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                        Students can paste their own study notes and ask AI to quiz them one question at a time, turning passive reading into active recall.
+                                    </p>
+                                </div>
+                                                            <div class="rounded-2xl border p-5 bg-[#FAF0D7] dark:bg-[#2B2314] border-[#EED9A4] dark:border-[#4A3C22]">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#92400E] text-white">
+                                        04 · Code &amp; Lab Debugging Hints
+                                    </span>
+                                    <p class="font-display mt-2.5 text-base font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                        Explaining Why an Error Happened in Technical Labs
+                                    </p>
+                                    <p class="mt-1.5 text-xs sm:text-sm text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                                        Instead of copying finished code blindly, programming and networking students can ask what an error message means and which line to inspect first.
+                                    </p>
+                                </div>
+                                                    </div>
+                    </div>
+                </article>
+
+                
+                <article
+                    x-show="showAllPages || page === 3"
+                    style="display: none;"
+                    aria-label="Magazine Page 3: Verified Facts and Infographics"
+                    class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
+                >
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                        <span>ISSUE 02 · VERIFIED FACTS &amp; INFOGRAPHICS</span>
+                        <span>PAGE 03 / 05</span>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                            By the Numbers: How Fast Are Teenagers Adopting AI for Schoolwork?
+                        </h3>
+                        <p class="mt-2 text-sm sm:text-[15px] text-[#52525B] dark:text-[#C4C2CE]">
+                            Verified figures from Pew Research Center teen surveys, UNESCO global guidance, and Benjamin Bloom.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <div class="lg:col-span-7 rounded-2xl bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452] p-6 flex flex-col justify-between">
+                            <div>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                                    INFOGRAPHIC 01 · PEW RESEARCH CENTER TEEN SURVEYS
+                                </p>
+                                <h4 class="font-display mt-1 text-lg sm:text-xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                    What share of surveyed teens (ages 13 to 17) report using AI chatbots to help with schoolwork?
+                                </h4>
+
+                                <div class="mt-6 space-y-5">
+                                                                            <div>
+                                            <div class="flex justify-between gap-2 text-xs sm:text-sm font-bold text-[#141418] dark:text-[#F5F5F7] mb-1.5">
+                                                <span>2023 Survey (ChatGPT for schoolwork)</span>
+                                                <span class="shrink-0">13%</span>
+                                            </div>
+                                            <div class="w-full h-7 rounded-xl bg-white dark:bg-[#171522] border border-[#D6CCBA] dark:border-[#383250] p-1">
+                                                <div class="h-full rounded-lg bg-[#6D5CE7]" style="width: 13%;"></div>
+                                            </div>
+                                        </div>
+                                                                            <div>
+                                            <div class="flex justify-between gap-2 text-xs sm:text-sm font-bold text-[#141418] dark:text-[#F5F5F7] mb-1.5">
+                                                <span>2024 Survey (Doubled in one year)</span>
+                                                <span class="shrink-0">26%</span>
+                                            </div>
+                                            <div class="w-full h-7 rounded-xl bg-white dark:bg-[#171522] border border-[#D6CCBA] dark:border-[#383250] p-1">
+                                                <div class="h-full rounded-lg bg-[#4F46E5]" style="width: 26%;"></div>
+                                            </div>
+                                        </div>
+                                                                            <div>
+                                            <div class="flex justify-between gap-2 text-xs sm:text-sm font-bold text-[#141418] dark:text-[#F5F5F7] mb-1.5">
+                                                <span>2025 Survey (AI chatbots broadly for schoolwork)</span>
+                                                <span class="shrink-0">54%</span>
+                                            </div>
+                                            <div class="w-full h-7 rounded-xl bg-white dark:bg-[#171522] border border-[#D6CCBA] dark:border-[#383250] p-1">
+                                                <div class="h-full rounded-lg bg-[#C82E29]" style="width: 54%;"></div>
+                                            </div>
+                                        </div>
+                                                                    </div>
+                            </div>
+
+                            <p class="mt-6 pt-3 border-t border-black/10 dark:border-white/10 text-xs text-[#52525B] dark:text-[#C4C2CE]">
+                                Source: Pew Research Center surveys of U.S. teens ages 13 to 17 (fielded 2023, 2024, and late 2025).
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 flex flex-col gap-4">
+                            <div class="flex-1 rounded-2xl bg-[#4422C5] text-white p-6">
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-[#FDE68A]">
+                                    UNESCO GLOBAL GUIDANCE (2023)
+                                </p>
+                                <p class="font-display mt-2 text-4xl font-extrabold">
+                                    Age 13+
+                                </p>
+                                <p class="mt-2 text-xs sm:text-sm text-white/95 leading-relaxed">
+                                    Minimum age recommended by UNESCO in its September 2023 Guidance for Generative AI in Education and Research for independent student use.
+                                </p>
+                            </div>
+
+                            <div class="flex-1 rounded-2xl bg-[#EEF9EB] dark:bg-[#162619] border border-[#C6E9BE] dark:border-[#25442B] p-6">
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-[#14532D] dark:text-[#86EFAC]">
+                                    BLOOM&#039;S TUTORING BENCHMARK (1984)
+                                </p>
+                                <p class="font-display mt-2 text-4xl font-extrabold text-[#14532D] dark:text-[#BBF7D0]">
+                                    98th %ile
+                                </p>
+                                <p class="mt-2 text-xs sm:text-sm text-[#141418] dark:text-[#E4E4E7] leading-relaxed">
+                                    Average performance of one-to-one tutored learners compared with students in a conventional 1:30 classroom (2 standard deviations).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-[#E5DAC8] dark:border-[#3A3452] bg-white dark:bg-[#211E2E] p-6">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                            INFOGRAPHIC 02 · THE 4-STEP HUMAN-FIRST STUDY CYCLE
+                        </p>
+                        <h4 class="font-display mt-1 text-lg font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                            How to Learn With AI Without Losing Your Own Thinking Skills
+                        </h4>
+
+                        <div class="mt-5 grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                                            <div class="rounded-xl bg-[#FAF5EC] dark:bg-[#171522] p-4 border border-[#E5DAC8] dark:border-[#342F49]">
+                                    <span class="font-display text-lg font-extrabold text-[#5B32F0] dark:text-[#A78BFA]">Step 1</span>
+                                    <p class="font-display text-sm font-bold text-[#141418] dark:text-[#F5F5F7] mt-1">Try It Yourself First</p>
+                                    <p class="text-xs text-[#52525B] dark:text-[#C4C2CE] mt-1">Write your own draft answer or code before opening AI.</p>
+                                </div>
+                                                            <div class="rounded-xl bg-[#FAF5EC] dark:bg-[#171522] p-4 border border-[#E5DAC8] dark:border-[#342F49]">
+                                    <span class="font-display text-lg font-extrabold text-[#5B32F0] dark:text-[#A78BFA]">Step 2</span>
+                                    <p class="font-display text-sm font-bold text-[#141418] dark:text-[#F5F5F7] mt-1">Ask for Clues Only</p>
+                                    <p class="text-xs text-[#52525B] dark:text-[#C4C2CE] mt-1">Request hints and explanations rather than finished homework.</p>
+                                </div>
+                                                            <div class="rounded-xl bg-[#FAF5EC] dark:bg-[#171522] p-4 border border-[#E5DAC8] dark:border-[#342F49]">
+                                    <span class="font-display text-lg font-extrabold text-[#5B32F0] dark:text-[#A78BFA]">Step 3</span>
+                                    <p class="font-display text-sm font-bold text-[#141418] dark:text-[#F5F5F7] mt-1">Verify Every Fact</p>
+                                    <p class="text-xs text-[#52525B] dark:text-[#C4C2CE] mt-1">Cross-check dates, formulas, and quotes against trusted sources.</p>
+                                </div>
+                                                            <div class="rounded-xl bg-[#FAF5EC] dark:bg-[#171522] p-4 border border-[#E5DAC8] dark:border-[#342F49]">
+                                    <span class="font-display text-lg font-extrabold text-[#5B32F0] dark:text-[#A78BFA]">Step 4</span>
+                                    <p class="font-display text-sm font-bold text-[#141418] dark:text-[#F5F5F7] mt-1">Close AI &amp; Retest</p>
+                                    <p class="text-xs text-[#52525B] dark:text-[#C4C2CE] mt-1">Solve a fresh practice problem solo to prove real mastery.</p>
+                                </div>
+                                                    </div>
+                    </div>
+                </article>
+
+                
+                <article
+                    x-show="showAllPages || page === 4"
+                    style="display: none;"
+                    aria-label="Magazine Page 4: Arguments and Counterarguments"
+                    class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
+                >
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                        <span>ISSUE 02 · CRITICAL ARGUMENTS</span>
+                        <span>PAGE 04 / 05</span>
+                    </div>
+
+                    <div class="max-w-3xl">
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                            Does AI Empower Student Thinking or Weaken It?
+                        </h3>
+                        <p class="mt-2 text-sm sm:text-[15px] text-[#3F3F46] dark:text-[#D4D2DF] leading-relaxed">
+                            Educators worldwide debate whether generative AI belongs in daily study routines. Examining both sides shows that the outcome depends on how the learner uses the tool.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="rounded-2xl border-2 border-[#15803D] bg-[#F0FDF4] dark:bg-[#0B2918] dark:border-[#22C55E] p-6 space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-[#15803D] text-white text-xs font-extrabold">
+                                SUPPORTING ARGUMENTS
+                            </span>
+                            <h4 class="font-display text-xl font-extrabold text-[#14532D] dark:text-[#BBF7D0]">
+                                Personalized Support at Every Student Pace
+                            </h4>
+                            <ul class="space-y-3 text-xs sm:text-sm text-[#141418] dark:text-[#E4E4E7] leading-relaxed">
+                                                                    <li><strong>1. Immediate Formative Feedback:</strong> Rather than waiting days to discover a grammar mistake, students get instant explanations while the lesson is still fresh.</li>
+                                                                    <li><strong>2. Lowering the English Barrier:</strong> Students reading dense technical articles in English can ask for clear vocabulary breakdowns and local examples.</li>
+                                                                    <li><strong>3. Accessible Formats:</strong> Dense textbook chapters can be reorganized into structured study checklists, dialogues, or review questions.</li>
+                                                            </ul>
+                        </div>
+
+                        <div class="rounded-2xl border-2 border-[#B91C1C] bg-[#FEF2F2] dark:bg-[#2E1014] dark:border-[#F87171] p-6 space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-[#B91C1C] text-white text-xs font-extrabold">
+                                COUNTERARGUMENTS &amp; LIMITS
+                            </span>
+                            <h4 class="font-display text-xl font-extrabold text-[#7F1D1D] dark:text-[#FECACA]">
+                                Over-Reliance, Hallucinations, and Privacy
+                            </h4>
+                            <ul class="space-y-3 text-xs sm:text-sm text-[#141418] dark:text-[#E4E4E7] leading-relaxed">
+                                                                    <li><strong>1. Confident Errors (&quot;Hallucinations&quot;):</strong> Generative AI predicts word patterns rather than verifying truth, sometimes inventing false citations or buggy logic.</li>
+                                                                    <li><strong>2. Skill Erosion:</strong> Copying AI-generated essays bypasses mental effort, weakening a student writing voice and exam readiness.</li>
+                                                                    <li><strong>3. Student Data Privacy:</strong> As UNESCO warns, pasting personal records into public chatbots can expose private student information.</li>
+                                                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452] p-6">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                            EDITORIAL TAKEAWAY
+                        </p>
+                        <p class="mt-1.5 font-display text-base sm:text-lg font-bold text-[#141418] dark:text-[#F5F5F7]">
+                            Treat AI like a bicycle for study, not an autopilot: a bicycle helps you travel farther only when your own legs keep pedaling.
+                        </p>
+                    </div>
+                </article>
+
+                
+                <article
+                    x-show="showAllPages || page === 5"
+                    style="display: none;"
+                    aria-label="Magazine Page 5: Action Table, Comprehension Quiz, PNG Certificate, and Sources"
+                    class="mag-page rounded-3xl overflow-hidden border border-[#E5DAC8] dark:border-[#312C45] bg-white dark:bg-[#1B1926] shadow-lg p-6 sm:p-10 space-y-8"
+                >
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#E5DAC8] dark:border-[#312C45] text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                        <span>ISSUE 02 · PRACTICAL GUIDE, QUIZ &amp; PNG AWARD</span>
+                        <span>PAGE 05 / 05</span>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                            Passive Copying vs. Active Study Prompts
+                        </h3>
+                        <div class="mt-4 overflow-x-auto rounded-2xl border border-[#E5DAC8] dark:border-[#3A3452]">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#FAF5EC] dark:bg-[#242134] text-[#141418] dark:text-[#F5F5F7]">
+                                        <th class="p-4 font-display font-extrabold border-b border-[#E5DAC8] dark:border-[#3A3452]">Study Goal</th>
+                                        <th class="p-4 font-display font-extrabold border-b border-[#E5DAC8] dark:border-[#3A3452] text-[#991B1B] dark:text-[#FCA5A5]">Passive Prompt (Hurts Learning)</th>
+                                        <th class="p-4 font-display font-extrabold border-b border-[#E5DAC8] dark:border-[#3A3452] text-[#14532D] dark:text-[#86EFAC]">Active Study Prompt (Builds Skill)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-[#E5DAC8] dark:divide-[#3A3452] text-[#27272A] dark:text-[#E4E4E7]">
+                                                                            <tr>
+                                            <td class="p-4 font-bold">English Writing</td>
+                                            <td class="p-4">&quot;Write a formal internship email for me.&quot;</td>
+                                            <td class="p-4">&quot;Here is my draft email. Point out three grammar or tone improvements and explain why.&quot;</td>
+                                        </tr>
+                                                                            <tr>
+                                            <td class="p-4 font-bold">Exam Revision</td>
+                                            <td class="p-4">&quot;Summarize this chapter so I can skip reading.&quot;</td>
+                                            <td class="p-4">&quot;I read this chapter on networks. Ask me 5 short questions one by one and check my answers.&quot;</td>
+                                        </tr>
+                                                                            <tr>
+                                            <td class="p-4 font-bold">Debugging Code</td>
+                                            <td class="p-4">&quot;Fix my PHP file and give me the full code.&quot;</td>
+                                            <td class="p-4">&quot;Explain what this SQLSTATE error means and give me a hint on which line to check.&quot;</td>
+                                        </tr>
+                                                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="mag-quiz-award" class="no-print rounded-3xl bg-[#ECE4FF] dark:bg-[#241E3D] p-5 sm:p-7 space-y-5 scroll-mt-24">
+                        <div>
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-[#5B32F0] text-white text-xs font-extrabold">
+                                ISSUE 02 · COMPREHENSION CHECK
+                            </span>
+                            <h4 class="font-display mt-2 text-xl sm:text-2xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                                Answer All 4 Questions to Unlock Your ISSUE 02 PNG Certificate
+                            </h4>
+                        </div>
+
+                        <div x-show="quizError" style="display: none;" role="alert" class="rounded-xl border border-[#B91C1C] bg-[#FEF2F2] text-[#991B1B] dark:bg-[#450A0A] dark:text-[#FCA5A5] px-4 py-3 text-sm font-bold" x-text="quizError"></div>
+
+                        <div class="space-y-4 text-xs sm:text-sm">
+                                                                                            <fieldset class="rounded-2xl bg-white dark:bg-[#181624] p-4 space-y-2">
+                                    <legend class="font-bold text-[#141418] dark:text-[#F5F5F7]">1. In Benjamin Bloom 1984 study, one-to-one tutored students outperformed roughly what share of a conventional class?</legend>
+                                    <div class="flex flex-wrap gap-2.5 pt-1">
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q1" value="a" x-model="quizAnswers.q1" class="accent-[#5B32F0]">
+                                                <span>25% of students</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q1" value="b" x-model="quizAnswers.q1" class="accent-[#5B32F0]">
+                                                <span>98% of students</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q1" value="c" x-model="quizAnswers.q1" class="accent-[#5B32F0]">
+                                                <span>50% of students</span>
+                                            </label>
+                                                                            </div>
+                                </fieldset>
+                                                                                            <fieldset class="rounded-2xl bg-white dark:bg-[#181624] p-4 space-y-2">
+                                    <legend class="font-bold text-[#141418] dark:text-[#F5F5F7]">2. In Pew Research Center 2025 teen survey, what share of surveyed teens used AI chatbots for schoolwork?</legend>
+                                    <div class="flex flex-wrap gap-2.5 pt-1">
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q2" value="a" x-model="quizAnswers.q2" class="accent-[#5B32F0]">
+                                                <span>5%</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q2" value="b" x-model="quizAnswers.q2" class="accent-[#5B32F0]">
+                                                <span>13%</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q2" value="c" x-model="quizAnswers.q2" class="accent-[#5B32F0]">
+                                                <span>54%</span>
+                                            </label>
+                                                                            </div>
+                                </fieldset>
+                                                                                            <fieldset class="rounded-2xl bg-white dark:bg-[#181624] p-4 space-y-2">
+                                    <legend class="font-bold text-[#141418] dark:text-[#F5F5F7]">3. What minimum age did UNESCO recommend in 2023 for independent student use of generative AI?</legend>
+                                    <div class="flex flex-wrap gap-2.5 pt-1">
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q3" value="a" x-model="quizAnswers.q3" class="accent-[#5B32F0]">
+                                                <span>Age 9</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q3" value="b" x-model="quizAnswers.q3" class="accent-[#5B32F0]">
+                                                <span>Age 13</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q3" value="c" x-model="quizAnswers.q3" class="accent-[#5B32F0]">
+                                                <span>Age 20</span>
+                                            </label>
+                                                                            </div>
+                                </fieldset>
+                                                                                            <fieldset class="rounded-2xl bg-white dark:bg-[#181624] p-4 space-y-2">
+                                    <legend class="font-bold text-[#141418] dark:text-[#F5F5F7]">4. What is &quot;cognitive offloading&quot; when misused in schoolwork?</legend>
+                                    <div class="flex flex-wrap gap-2.5 pt-1">
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q4" value="a" x-model="quizAnswers.q4" class="accent-[#5B32F0]">
+                                                <span>Handing over core thinking to AI until your own skills weaken</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q4" value="b" x-model="quizAnswers.q4" class="accent-[#5B32F0]">
+                                                <span>Upgrading computer RAM</span>
+                                            </label>
+                                                                                    <label class="inline-flex items-center gap-2 min-h-11 px-3.5 rounded-xl border border-[#D4C4FC] dark:border-[#3E3566] cursor-pointer">
+                                                <input type="radio" name="mag_ai-for-students_q4" value="c" x-model="quizAnswers.q4" class="accent-[#5B32F0]">
+                                                <span>Taking handwritten notes</span>
+                                            </label>
+                                                                            </div>
+                                </fieldset>
+                                                    </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button
+                                type="button"
+                                @click="submitQuiz()"
+                                class="inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-[#5B32F0] text-white text-sm font-bold cursor-pointer"
+                            >
+                                Finish Quiz &amp; Unlock PNG Award
+                            </button>
+
+                            <button
+                                x-show="quizSubmitted"
+                                style="display: none;"
+                                type="button"
+                                @click="resetQuiz()"
+                                class="inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-white dark:bg-[#181624] border border-[#6D5CE7] text-sm font-bold text-[#141418] dark:text-[#F5F5F7] cursor-pointer"
+                            >
+                                Retry Quiz
+                            </button>
+
+                            <p
+                                x-show="quizSubmitted"
+                                style="display: none;"
+                                role="status"
+                                aria-live="polite"
+                                class="text-sm font-extrabold text-[#3B1D9E] dark:text-[#DDD6FE]"
+                                x-text="`${'Score:'} ${quizScore()} / 4 ${'correct!'} (${'Key:'} ${'1. 98%, 2. 54%, 3. Age 13, 4. Handing over core thinking'})`"
+                            ></p>
+                        </div>
+
+                        <div
+                            x-show="quizSubmitted"
+                            style="display: none;"
+                            x-data="stageAwardCard(JSON.parse('{\u0022initialName\u0022:\u0022\u0022,\u0022fallbackName\u0022:\u0022Arkiva AI Learner\u0022,\u0022stageSlug\u0022:\u0022ai-for-students\u0022,\u0022stageCode\u0022:\u0022ISSUE 02\u0022,\u0022stageLabel\u0022:\u0022HOW AI HELPS STUDENTS LEARN\u0022,\u0022tagline\u0022:\u0022How AI Helps Students Learn: Study Partner, Not a Shortcut\u0022,\u0022logoUrl\u0022:\u0022\\\/arkiva-edu\\\/images\\\/arkiva-logo-icon.png\u0022,\u0022characterUrl\u0022:\u0022\\\/arkiva-edu\\\/images\\\/cards\\\/mag_tutor_cutout.png?v=2\u0022,\u0022badgeLabel\u0022:\u0022AI E-MAGAZINE READER AWARD\u0022,\u0022eyebrow\u0022:\u0022CERTIFICATE OF AI \\u0026 ENGLISH LITERACY\u0022,\u0022presentedTo\u0022:\u0022This award is proudly presented to\u0022,\u0022bodyText\u0022:\u0022For completing all 5 pages and the comprehension quiz of Issue 02: How AI Helps Students Learn:\u0022,\u0022dateLabel\u0022:\u0022Issued Date\u0022,\u0022issuedDate\u0022:\u002205 Dec 2026\u0022,\u0022statusLabel\u0022:\u0022Edition Completed\u0022,\u0022statusValue\u0022:\u0022Issue 02 · AI for Student Learning\u0022,\u0022verifiedLabel\u0022:\u0022Published by\u0022}'))"
+                            x-effect="if (quizSubmitted) { $nextTick(() => drawCertificate()) }"
+                            class="mt-5 rounded-3xl border-2 border-[#F59E0B] bg-white dark:bg-[#1E1C2A] p-5 sm:p-7 shadow-lg"
+                        >
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                                <div class="lg:col-span-5 space-y-4">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] text-xs font-extrabold">
+                                        &#9733; E-Magazine Reader Award Unlocked!
+                                    </span>
+
+                                    <h5 class="font-display text-xl sm:text-2xl font-extrabold text-[#141418] dark:text-[#F5F5F7] leading-snug">
+                                        Issue 02 · AI for Student Learning
+                                    </h5>
+
+                                    <p class="text-xs sm:text-sm text-[#4A4A55] dark:text-[#C8C6D4]">
+                                        Enter your name below to personalize and download your high-resolution PNG certificate for this AI E-Magazine edition.
+                                    </p>
+
+                                    <div>
+                                        <label for="mag-award-name" class="block text-xs font-bold text-[#141418] dark:text-[#F5F5F7] mb-1.5">
+                                            Name on Award
+                                        </label>
+                                        <input
+                                            id="mag-award-name"
+                                            type="text"
+                                            maxlength="60"
+                                            x-model="recipientName"
+                                            @input="drawCertificate()"
+                                            placeholder="Your Name"
+                                            class="w-full min-h-11 px-4 py-2.5 rounded-xl border border-[#78716C] dark:border-[#9CA3AF] bg-[#FAF7F0] dark:bg-[#131218] text-sm font-semibold text-[#141418] dark:text-[#F5F5F7]"
+                                        >
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                                        <button
+                                            type="button"
+                                            @click="downloadPng()"
+                                            class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-full bg-[#5B32F0] hover:bg-[#4B28D2] text-white dark:bg-[#A78BFA] dark:text-[#141418] text-sm font-bold shadow-sm transition-colors cursor-pointer"
+                                        >
+                                            <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                                <polyline points="7 10 12 15 17 10" />
+                                                <line x1="12" y1="15" x2="12" y2="3" />
+                                            </svg>
+                                            <span>Download Award (PNG)</span>
+                                        </button>
+
+                                        <span
+                                            x-show="downloaded"
+                                            style="display: none;"
+                                            role="status"
+                                            aria-live="polite"
+                                            class="inline-flex items-center gap-1 text-xs font-bold text-[#15803D] dark:text-[#86EFAC]"
+                                        >
+                                            &#10003; PNG award downloaded!
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="lg:col-span-7">
+                                    <canvas
+                                        x-ref="certCanvas"
+                                        width="1600"
+                                        height="1120"
+                                        role="img"
+                                        aria-label="Digital Magazine Reader Award PNG preview"
+                                        class="w-full h-auto rounded-2xl border border-[#E5DAC8] dark:border-[#342F49] shadow-md block bg-[#FAF5EC]"
+                                    ></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#FAF5EC] dark:bg-[#242134] border border-[#E5DAC8] dark:border-[#3A3452] p-6 space-y-3">
+                        <h4 class="font-display text-base sm:text-lg font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                            References &amp; Reliable Sources (ISSUE 02)
+                        </h4>
+                        <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-[#3F3F46] dark:text-[#D4D2DF]">
+                                                            <li>UNESCO (2023). Guidance for Generative AI in Education and Research. Paris: UNESCO.</li>
+                                                            <li>Pew Research Center (2023, 2025, 2026). Teens, Social Media, and AI Chatbots for Schoolwork Surveys.</li>
+                                                            <li>Bloom, B. S. (1984). The 2 Sigma Problem: The Search for Methods of Group Instruction as Effective as One-to-One Tutoring. Educational Researcher.</li>
+                                                    </ol>
+                    </div>
+                </article>
+
+                
+                <div x-show="!showAllPages" class="no-print flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button
+                        type="button"
+                        @click="stepPage(-1)"
+                        :disabled="page <= 1"
+                        class="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full border border-[#6D5CE7] bg-white dark:bg-[#242130] text-sm font-bold text-[#141418] dark:text-[#F5F5F7] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                        &larr; Previous Page
+                    </button>
+
+                    <span class="font-display text-sm font-extrabold text-[#5B32F0] dark:text-[#C4B5FD]" x-text="`${'ISSUE 02'} · ${'Page'} ${page} ${'of 5'}`">
+                        ISSUE 02 · Page 1 of 5
+                    </span>
+
+                    <button
+                        type="button"
+                        @click="stepPage(1)"
+                        :disabled="page >= 5"
+                        class="inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full bg-[#5B32F0] text-white dark:bg-[#A78BFA] dark:text-[#141418] text-sm font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                    >
+                        Next Page &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        
+        
+        
+        <section
+            class="no-print w-full py-14 sm:py-18 overflow-hidden select-none"
+            x-data="stackedCarousel(5, 0)"
+            @keydown.left.stop.prevent="prev()"
+            @keydown.right.stop.prevent="next()"
+        >
+            <div class="max-w-xl mx-auto px-4 sm:px-6 text-center mb-6">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-[#5B32F0] dark:text-[#C4B5FD]">
+                    ISSUE 02 · 5-PAGE ISSUE AT A GLANCE
+                </p>
+                <h2 class="font-display mt-1 text-2xl sm:text-4xl font-extrabold text-[#141418] dark:text-[#F5F5F7]">
+                    Swipe Through All 5 Magazine Pages
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-[#52525B] dark:text-[#C4C2CE]">
+                    Drag the cards left or right to preview every spread inside this edition.
+                </p>
+            </div>
+
+            <div class="relative isolate w-full max-w-6xl mx-auto h-[410px] sm:h-[450px] flex items-center justify-center">
+                <div
+                    @pointerdown="onPointerDown($event)"
+                    @pointermove="onPointerMove($event)"
+                    @pointerup="onPointerUp($event)"
+                    @pointercancel="onPointerUp($event)"
+                    style="touch-action: pan-y;"
+                    class="absolute inset-0 z-50 cursor-grab active:cursor-grabbing"
+                    aria-label="Draggable 5-page magazine preview carousel"
+                ></div>
+
+                                    <article
+                        :style="cardStyle(0)"
+                        class="absolute w-64 sm:w-76 lg:w-80 rounded-3xl bg-[#ECE4FF] dark:bg-[#231D38] p-5 sm:p-6 shadow-xl flex flex-col justify-between pointer-events-none will-change-transform"
+                    >
+                        <div
+                            :style="dimStyle(0)"
+                            class="absolute inset-0 rounded-3xl bg-black pointer-events-none"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-display text-2xl font-extrabold text-[#5B32F0] dark:text-[#C4B5FD]">01.</p>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-[#3B1D9E]">
+                                    Cover &amp; Vocab
+                                </span>
+                            </div>
+                            <h3 class="font-display mt-1.5 text-base sm:text-lg font-extrabold text-[#141418] dark:text-[#F5F5F7] line-clamp-2">
+                                Why Every Student Needs Digital Wisdom Alongside AI
+                            </h3>
+                            <p class="mt-1.5 text-xs leading-relaxed text-[#52525B] dark:text-[#C4C2CE] line-clamp-3">
+                                From 24/7 grammar coaching and code debugging hints to instant practice quizzes, discover how AI supports active learning when human curiosity stays in charge.
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-4 overflow-hidden rounded-2xl">
+                            <img
+                                src="/arkiva-edu/images/magazine/iss2_c1_study_group.jpg"
+                                alt="Students studying together around laptops and notebooks"
+                                width="480"
+                                height="280"
+                                draggable="false"
+                                class="w-full h-36 sm:h-40 object-cover"
+                            >
+                        </div>
+                    </article>
+                                    <article
+                        :style="cardStyle(1)"
+                        class="absolute w-64 sm:w-76 lg:w-80 rounded-3xl bg-[#141418] dark:bg-[#272436] p-5 sm:p-6 shadow-xl flex flex-col justify-between pointer-events-none will-change-transform"
+                    >
+                        <div
+                            :style="dimStyle(1)"
+                            class="absolute inset-0 rounded-3xl bg-black pointer-events-none"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-display text-2xl font-extrabold text-[#A78BFA]">02.</p>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-white">
+                                    Explanations
+                                </span>
+                            </div>
+                            <h3 class="font-display mt-1.5 text-base sm:text-lg font-extrabold text-white line-clamp-2">
+                                Solving the One-to-One Feedback Gap in Busy Classrooms
+                            </h3>
+                            <p class="mt-1.5 text-xs leading-relaxed text-[#D4D4D8] line-clamp-3">
+                                Shy learners often hesitate to ask basic questions in front of peers. An AI study coach can re-explain the same grammar rule five ways without judgment.
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-4 overflow-hidden rounded-2xl">
+                            <img
+                                src="/arkiva-edu/images/magazine/iss2_c2_mentoring.jpg"
+                                alt="One-on-one mentoring session at a laptop"
+                                width="480"
+                                height="280"
+                                draggable="false"
+                                class="w-full h-36 sm:h-40 object-cover"
+                            >
+                        </div>
+                    </article>
+                                    <article
+                        :style="cardStyle(2)"
+                        class="absolute w-64 sm:w-76 lg:w-80 rounded-3xl bg-[#FAF0D7] dark:bg-[#2B2416] p-5 sm:p-6 shadow-xl flex flex-col justify-between pointer-events-none will-change-transform"
+                    >
+                        <div
+                            :style="dimStyle(2)"
+                            class="absolute inset-0 rounded-3xl bg-black pointer-events-none"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-display text-2xl font-extrabold text-[#9A3412] dark:text-[#FDBA74]">03.</p>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-[#9A3412]">
+                                    Infographics
+                                </span>
+                            </div>
+                            <h3 class="font-display mt-1.5 text-base sm:text-lg font-extrabold text-[#141418] dark:text-[#F5F5F7] line-clamp-2">
+                                By the Numbers: How Fast Are Teenagers Adopting AI for Schoolwork?
+                            </h3>
+                            <p class="mt-1.5 text-xs leading-relaxed text-[#52525B] dark:text-[#C4C2CE] line-clamp-3">
+                                Verified figures from Pew Research Center teen surveys, UNESCO global guidance, and Benjamin Bloom.
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-4 overflow-hidden rounded-2xl">
+                            <img
+                                src="/arkiva-edu/images/magazine/iss2_c3_teen_study.jpg"
+                                alt="Student writing study notes carefully at a wooden desk"
+                                width="480"
+                                height="280"
+                                draggable="false"
+                                class="w-full h-36 sm:h-40 object-cover"
+                            >
+                        </div>
+                    </article>
+                                    <article
+                        :style="cardStyle(3)"
+                        class="absolute w-64 sm:w-76 lg:w-80 rounded-3xl bg-[#EEF9EB] dark:bg-[#162619] p-5 sm:p-6 shadow-xl flex flex-col justify-between pointer-events-none will-change-transform"
+                    >
+                        <div
+                            :style="dimStyle(3)"
+                            class="absolute inset-0 rounded-3xl bg-black pointer-events-none"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-display text-2xl font-extrabold text-[#14532D] dark:text-[#BBF7D0]">04.</p>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-[#14532D]">
+                                    Arguments
+                                </span>
+                            </div>
+                            <h3 class="font-display mt-1.5 text-base sm:text-lg font-extrabold text-[#141418] dark:text-[#F5F5F7] line-clamp-2">
+                                Does AI Empower Student Thinking or Weaken It?
+                            </h3>
+                            <p class="mt-1.5 text-xs leading-relaxed text-[#52525B] dark:text-[#C4C2CE] line-clamp-3">
+                                Educators worldwide debate whether generative AI belongs in daily study routines. Examining both sides shows that the outcome depends on how the learner uses the tool.
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-4 overflow-hidden rounded-2xl">
+                            <img
+                                src="/arkiva-edu/images/magazine/iss2_c4_handwritten_notes.jpg"
+                                alt="Open textbook and handwritten study notes for critical thinking"
+                                width="480"
+                                height="280"
+                                draggable="false"
+                                class="w-full h-36 sm:h-40 object-cover"
+                            >
+                        </div>
+                    </article>
+                                    <article
+                        :style="cardStyle(4)"
+                        class="absolute w-64 sm:w-76 lg:w-80 rounded-3xl bg-[#EAF3FA] dark:bg-[#142230] p-5 sm:p-6 shadow-xl flex flex-col justify-between pointer-events-none will-change-transform"
+                    >
+                        <div
+                            :style="dimStyle(4)"
+                            class="absolute inset-0 rounded-3xl bg-black pointer-events-none"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-display text-2xl font-extrabold text-[#1E3A8A] dark:text-[#BFDBFE]">05.</p>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-[#1E3A8A]">
+                                    Quiz &amp; PNG Award
+                                </span>
+                            </div>
+                            <h3 class="font-display mt-1.5 text-base sm:text-lg font-extrabold text-[#141418] dark:text-[#F5F5F7] line-clamp-2">
+                                Passive Copying vs. Active Study Prompts
+                            </h3>
+                            <p class="mt-1.5 text-xs leading-relaxed text-[#52525B] dark:text-[#C4C2CE] line-clamp-3">
+                                Complete the 4-question comprehension check on Page 05 to download your PNG certificate for this issue.
+                            </p>
+                        </div>
+
+                        <div class="relative z-10 mt-4 overflow-hidden rounded-2xl">
+                            <img
+                                src="/arkiva-edu/images/magazine/iss2_c5_active_recall.jpg"
+                                alt="Students participating in an active classroom learning session"
+                                width="480"
+                                height="280"
+                                draggable="false"
+                                class="w-full h-36 sm:h-40 object-cover"
+                            >
+                        </div>
+                    </article>
+                            </div>
+
+            <div class="mt-4 flex flex-col items-center justify-center gap-3">
+                <div class="flex items-center justify-center gap-3">
+                    <button
+                        type="button"
+                        @click="prev()"
+                        aria-label="Previous card"
+                        class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full bg-[#FAF5EC] dark:bg-[#242130] border border-[#6D5CE7] dark:border-[#A78BFA] text-[#5B32F0] dark:text-[#DDD6FE] hover:bg-[#ECE4FF] transition-colors cursor-pointer"
+                    >
+                        <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+
+                    <div class="flex items-center gap-1.5" role="group" aria-label="Select magazine preview card">
+                                                    <button
+                                type="button"
+                                @click="goTo(0)"
+                                :aria-label="'Preview Page 1: Why Every Student Needs Digital Wisdom Alongside AI'"
+                                :aria-current="(activeIndex() === 0).toString()"
+                                class="inline-flex items-center justify-center min-h-11 min-w-11 cursor-pointer"
+                            >
+                                <span
+                                    :class="activeIndex() === 0 ? 'w-7 bg-[#5B32F0] dark:bg-[#A78BFA]' : 'w-2.5 bg-[#D4C8B8] dark:bg-[#3F3A52]'"
+                                    class="h-2.5 rounded-full transition-all duration-200 block"
+                                ></span>
+                            </button>
+                                                    <button
+                                type="button"
+                                @click="goTo(1)"
+                                :aria-label="'Preview Page 2: Solving the One-to-One Feedback Gap in Busy Classrooms'"
+                                :aria-current="(activeIndex() === 1).toString()"
+                                class="inline-flex items-center justify-center min-h-11 min-w-11 cursor-pointer"
+                            >
+                                <span
+                                    :class="activeIndex() === 1 ? 'w-7 bg-[#5B32F0] dark:bg-[#A78BFA]' : 'w-2.5 bg-[#D4C8B8] dark:bg-[#3F3A52]'"
+                                    class="h-2.5 rounded-full transition-all duration-200 block"
+                                ></span>
+                            </button>
+                                                    <button
+                                type="button"
+                                @click="goTo(2)"
+                                :aria-label="'Preview Page 3: By the Numbers: How Fast Are Teenagers Adopting AI for Schoolwork?'"
+                                :aria-current="(activeIndex() === 2).toString()"
+                                class="inline-flex items-center justify-center min-h-11 min-w-11 cursor-pointer"
+                            >
+                                <span
+                                    :class="activeIndex() === 2 ? 'w-7 bg-[#5B32F0] dark:bg-[#A78BFA]' : 'w-2.5 bg-[#D4C8B8] dark:bg-[#3F3A52]'"
+                                    class="h-2.5 rounded-full transition-all duration-200 block"
+                                ></span>
+                            </button>
+                                                    <button
+                                type="button"
+                                @click="goTo(3)"
+                                :aria-label="'Preview Page 4: Does AI Empower Student Thinking or Weaken It?'"
+                                :aria-current="(activeIndex() === 3).toString()"
+                                class="inline-flex items-center justify-center min-h-11 min-w-11 cursor-pointer"
+                            >
+                                <span
+                                    :class="activeIndex() === 3 ? 'w-7 bg-[#5B32F0] dark:bg-[#A78BFA]' : 'w-2.5 bg-[#D4C8B8] dark:bg-[#3F3A52]'"
+                                    class="h-2.5 rounded-full transition-all duration-200 block"
+                                ></span>
+                            </button>
+                                                    <button
+                                type="button"
+                                @click="goTo(4)"
+                                :aria-label="'Preview Page 5: Passive Copying vs. Active Study Prompts'"
+                                :aria-current="(activeIndex() === 4).toString()"
+                                class="inline-flex items-center justify-center min-h-11 min-w-11 cursor-pointer"
+                            >
+                                <span
+                                    :class="activeIndex() === 4 ? 'w-7 bg-[#5B32F0] dark:bg-[#A78BFA]' : 'w-2.5 bg-[#D4C8B8] dark:bg-[#3F3A52]'"
+                                    class="h-2.5 rounded-full transition-all duration-200 block"
+                                ></span>
+                            </button>
+                                            </div>
+
+                    <button
+                        type="button"
+                        @click="next()"
+                        aria-label="Next card"
+                        class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full bg-[#FAF5EC] dark:bg-[#242130] border border-[#6D5CE7] dark:border-[#A78BFA] text-[#5B32F0] dark:text-[#DDD6FE] hover:bg-[#ECE4FF] transition-colors cursor-pointer"
+                    >
+                        <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+
+                <button
+                    type="button"
+                    @click="setPage(activeIndex() + 1, true)"
+                    class="inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-[#5B32F0] text-white dark:bg-[#A78BFA] dark:text-[#141418] text-sm font-bold cursor-pointer"
+                    x-text="`${'Open Page'} 0${activeIndex() + 1} ${'in Reader'}`"
+                >
+                    Open Page 01 in Reader
+                </button>
+            </div>
+        </section>
+    </div>
+    </main>
+
+    <footer class="mt-12">
+        <div class="w-full overflow-hidden leading-none bg-white dark:bg-[#131218]" aria-hidden="true">
+            <svg class="w-full h-6 sm:h-9 text-[#FAF5EC] dark:text-[#1A1822] block" viewBox="0 0 1440 48" preserveAspectRatio="none" fill="currentColor">
+                <path d="M0,48 L0,24 Q30,0 60,24 T120,24 T180,24 T240,24 T300,24 T360,24 T420,24 T480,24 T540,24 T600,24 T660,24 T720,24 T780,24 T840,24 T900,24 T960,24 T1020,24 T1080,24 T1140,24 T1200,24 T1260,24 T1320,24 T1380,24 T1440,24 L1440,48 Z" />
+            </svg>
+        </div>
+
+        <div class="bg-[#FAF5EC] dark:bg-[#1A1822] pt-8 pb-24 sm:pb-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#E8DEC9] dark:border-[#2C2838]">
+                    <div class="md:col-span-5">
+                        <a href="/arkiva-edu/" class="inline-flex items-center gap-3 min-h-11">
+                            <img
+                                src="/arkiva-edu/images/arkiva-logo-icon.png"
+                                alt=""
+                                width="52"
+                                height="50"
+                                class="h-12 w-auto object-contain dark:bg-[#FAF5EC] dark:p-1.5 dark:rounded-xl"
+                            >
+                            <span class="font-display text-2xl font-extrabold tracking-tight">
+                                <span class="text-[#3E1959] dark:text-[#EDE9FE]">Arkiva</span><span class="ml-1 text-[#C82E29] dark:text-[#FB7185]">Edu</span>                            </span>
+                        </a>
+                        <p class="mt-2 max-w-sm text-sm text-[#52525B] dark:text-[#C4C2CE]">
+                            Interactive English E-Magazine library dedicated to learning Artificial Intelligence: how models work, study habits, prompt craft, and digital ethics.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <p class="font-display text-base font-bold text-[#141418] dark:text-[#F5F5F7]">4 AI Magazine Editions</p>
+                        <ul class="mt-2 space-y-1 text-sm">
+                                                            <li>
+                                    <a
+                                        href="/arkiva-edu/"
+                                        @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 0, href: $el.href, scrollReader: false } })); window.scrollTo({ top: 0, behavior: 'smooth' }); }"
+                                        class="inline-flex items-center min-h-11 text-[#52525B] dark:text-[#C4C2CE] hover:text-[#5B32F0] dark:hover:text-[#A78BFA] font-medium"
+                                    >
+                                        ISSUE 01 · HOW AI ACTUALLY WORKS
+                                    </a>
+                                </li>
+                                                            <li>
+                                    <a
+                                        href="/arkiva-edu/magazine/ai-for-students/"
+                                        @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 1, href: $el.href, scrollReader: false } })); window.scrollTo({ top: 0, behavior: 'smooth' }); }"
+                                        class="inline-flex items-center min-h-11 text-[#52525B] dark:text-[#C4C2CE] hover:text-[#5B32F0] dark:hover:text-[#A78BFA] font-medium"
+                                    >
+                                        ISSUE 02 · HOW AI HELPS STUDENTS LEARN
+                                    </a>
+                                </li>
+                                                            <li>
+                                    <a
+                                        href="/arkiva-edu/magazine/prompt-engineering/"
+                                        @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 2, href: $el.href, scrollReader: false } })); window.scrollTo({ top: 0, behavior: 'smooth' }); }"
+                                        class="inline-flex items-center min-h-11 text-[#52525B] dark:text-[#C4C2CE] hover:text-[#5B32F0] dark:hover:text-[#A78BFA] font-medium"
+                                    >
+                                        ISSUE 03 · ENGLISH PROMPT ENGINEERING
+                                    </a>
+                                </li>
+                                                            <li>
+                                    <a
+                                        href="/arkiva-edu/magazine/ai-ethics-future/"
+                                        @click="if (!$event.metaKey && !$event.ctrlKey && !$event.shiftKey && !$event.altKey && $event.button === 0) { $event.preventDefault(); window.dispatchEvent(new CustomEvent('liquid-nav-go', { detail: { index: 3, href: $el.href, scrollReader: false } })); window.scrollTo({ top: 0, behavior: 'smooth' }); }"
+                                        class="inline-flex items-center min-h-11 text-[#52525B] dark:text-[#C4C2CE] hover:text-[#5B32F0] dark:hover:text-[#A78BFA] font-medium"
+                                    >
+                                        ISSUE 04 · AI ETHICS &amp; FUTURE CAREERS
+                                    </a>
+                                </li>
+                                                    </ul>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <p class="font-display text-base font-bold text-[#141418] dark:text-[#F5F5F7]">Reader Tools</p>
+                        <ul class="mt-2 space-y-1 text-sm text-[#52525B] dark:text-[#C4C2CE]">
+                            <li>
+                                <button
+                                    type="button"
+                                    @click="jumpMagPage(5); setTimeout(() => document.getElementById('mag-quiz-award')?.scrollIntoView({ behavior: 'smooth' }), 120)"
+                                    class="inline-flex items-center min-h-11 text-[#52525B] dark:text-[#C4C2CE] hover:text-[#5B32F0] font-medium cursor-pointer"
+                                >
+                                    Quiz &amp; PNG Award
+                                </button>
+                            </li>
+                            <li>
+                                <button
+                                    type="button"
+                                    @click="triggerMagPrint()"
+                                    class="inline-flex items-center min-h-11 text-[#5B32F0] dark:text-[#A78BFA] font-bold hover:underline cursor-pointer"
+                                >
+                                    Print / Save 5-Page PDF
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#52525B] dark:text-[#C4C2CE]">
+                    <p>&copy; 2026 Arkiva Edu. 4 Editions · 20 Interactive Magazine Pages.</p>
+                    <p>Sources cited: UNESCO, Pew Research Center, World Economic Forum, NeurIPS &amp; Educational Researcher.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+        
+    <div
+        class="arkiva-fab fixed bottom-5 right-5 z-50 flex flex-col items-end"
+        data-open="false"
+        :data-open="fabOpen ? 'true' : 'false'"
+        @click.outside="fabOpen = false"
+    >
+        <div
+            id="quick-features-menu"
+            role="group"
+            aria-label="Quick features"
+            inert
+            :inert="!fabOpen"
+            class="arkiva-fab-menu mb-3 mr-1 flex flex-col items-start gap-2.5"
+        >
+            <button
+                type="button"
+                @click="triggerMagPrint()"
+                style="--item-idx: 3; --eject-y: 238px;"
+                class="arkiva-fab-item cursor-pointer"
+            >
+                <span aria-hidden="true" class="arkiva-fab-badge">
+                    <svg class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                </span>
+                <span class="arkiva-fab-label">Print / Save PDF</span>
+            </button>
+
+            <button
+                type="button"
+                @click="jumpMagPage(5); setTimeout(() => document.getElementById('mag-quiz-award')?.scrollIntoView({ behavior: 'smooth' }), 120)"
+                style="--item-idx: 2; --eject-y: 180px;"
+                class="arkiva-fab-item cursor-pointer"
+            >
+                <span aria-hidden="true" class="arkiva-fab-badge">
+                    <svg class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="6" />
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                    </svg>
+                </span>
+                <span class="arkiva-fab-label">Quiz &amp; PNG Award</span>
+            </button>
+
+            <button
+                type="button"
+                @click="toggleTheme()"
+                style="--item-idx: 1; --eject-y: 122px;"
+                class="arkiva-fab-item cursor-pointer"
+            >
+                <span aria-hidden="true" class="arkiva-fab-badge">
+                    <svg x-show="!darkMode" class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                    <svg x-show="darkMode" style="display: none;" class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2" />
+                        <path d="M12 20v2" />
+                        <path d="m4.93 4.93 1.41 1.41" />
+                        <path d="m17.66 17.66 1.41 1.41" />
+                        <path d="M2 12h2" />
+                        <path d="M20 12h2" />
+                        <path d="m6.34 17.66-1.41 1.41" />
+                        <path d="m19.07 4.93-1.41 1.41" />
+                    </svg>
+                </span>
+                <span class="arkiva-fab-label" x-text="darkMode ? 'Light Theme' : 'Dark Theme'">Dark Theme</span>
+            </button>
+
+                            <a
+                    id="arkiva-static-locale-link"
+                    href="/arkiva-edu/id/magazine/ai-for-students/"
+                    style="--item-idx: 0; --eject-y: 64px;"
+                    class="arkiva-fab-item cursor-pointer"
+                >
+                    <span aria-hidden="true" class="arkiva-fab-badge">
+                        <svg class="arkiva-fab-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 8 6 6" />
+                            <path d="m4 14 6-6 2-3" />
+                            <path d="M2 5h12" />
+                            <path d="M7 2h1" />
+                            <path d="m22 22-5-10-5 10" />
+                            <path d="M14 18h6" />
+                        </svg>
+                    </span>
+                    <span class="arkiva-fab-label">Translate UI: Indonesia</span>
+                </a>
+                    </div>
+
+        <div class="relative flex items-center justify-center">
+            <span aria-hidden="true" class="arkiva-fab-stem"></span>
+            <button
+                type="button"
+                @click="fabOpen = !fabOpen"
+                :aria-expanded="fabOpen.toString()"
+                aria-controls="quick-features-menu"
+                :aria-label="fabOpen ? 'Close quick features menu' : 'Open translate and quick features'"
+                class="arkiva-fab-trigger cursor-pointer"
+            >
+                <svg aria-hidden="true" class="arkiva-fab-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14" />
+                    <path d="M5 12h14" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+            <script src="/arkiva-edu/vendor/livewire/livewire.min.js" data-navigate-once="true"></script>
+    </body>
+</html>
