@@ -90,7 +90,7 @@
         'stageLabel' => $currentIssue['focus'],
         'tagline' => $currentIssue['title'],
         'logoUrl' => asset('images/arkiva-logo-icon.png'),
-        'characterUrl' => asset($currentIssue['cutout']).'?v=2',
+        'characterUrl' => asset($currentIssue['cutout']).'?v=3',
         'badgeLabel' => __('AI E-MAGAZINE READER AWARD'),
         'eyebrow' => __('CERTIFICATE OF AI & ENGLISH LITERACY'),
         'presentedTo' => __('This award is proudly presented to'),
@@ -245,7 +245,7 @@
 
                             <div class="relative z-10 mt-auto pt-2 -mx-3 w-[calc(100%+1.5rem)] flex justify-center items-end">
                                 <img
-                                    src="{{ asset($issueCard['cutout']) }}?v=2"
+                                    src="{{ asset($issueCard['cutout']) }}?v=3"
                                     alt="{{ $issueCard['cutout_alt'] }}"
                                     width="360"
                                     height="520"
@@ -381,7 +381,7 @@
                                     class="pointer-events-none absolute bottom-4 w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-white/10 border border-white/15"
                                 ></div>
                                 <img
-                                    src="{{ asset($currentIssue['cover_cutout']) }}?v=2"
+                                    src="{{ asset($currentIssue['cover_cutout']) }}?v=3"
                                     alt="{{ $currentIssue['cutout_alt'] }}"
                                     width="560"
                                     height="820"
