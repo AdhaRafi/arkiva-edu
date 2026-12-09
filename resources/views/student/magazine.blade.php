@@ -109,6 +109,7 @@
             correctKey: @js($correctMap),
             quizIncompleteMsg: @js(__('Please answer all 4 questions first to unlock this issue PNG Award.')),
             ttsUnsupportedMsg: @js(__('Read aloud is not supported in this browser.')),
+            ttsUnavailableMsg: @js(__('Voice playback is unavailable in this browser or device.')),
             ttsEmptyMsg: @js(__('No readable text found on this page.')),
         })"
         @mag-goto.window="setPage($event.detail, true)"

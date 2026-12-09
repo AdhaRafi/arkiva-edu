@@ -317,6 +317,7 @@
     "Audio paused": "Suara dijeda",
     "Speech speed": "Kecepatan baca",
     "Read aloud is not supported in this browser.": "Fitur baca otomatis tidak didukung di browser ini.",
+    "Voice playback is unavailable in this browser or device.": "Suara baca otomatis tidak tersedia di browser atau perangkat ini.",
     "No readable text found on this page.": "Tidak ada teks yang bisa dibacakan di halaman ini.",
     "Password confirmation does not match.": "Konfirmasi kata sandi belum sama.",
     "Password must be at least 8 characters.": "Kata sandi minimal terdiri dari 8 karakter."

@@ -1140,6 +1140,7 @@ const createMagazineReader = (config = {}) => ({
     quizSubmitted: false,
     quizIncompleteMsg: config.quizIncompleteMsg || 'Please answer all 4 questions first to unlock this issue PNG Award.',
     ttsUnsupportedMsg: config.ttsUnsupportedMsg || 'Read aloud is not supported in this browser.',
+    ttsUnavailableMsg: config.ttsUnavailableMsg || 'Voice playback is unavailable in this browser or device.',
     ttsEmptyMsg: config.ttsEmptyMsg || 'No readable text found on this page.',
     ttsSupported: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
     ttsState: 'idle',
@@ -1152,6 +1153,7 @@ const createMagazineReader = (config = {}) => ({
     _ttsActiveEl: null,
     _ttsDelayTimer: null,
     _onPageExit: null,
+    _ttsForceLocalVoice: false,
 
     init() {
         this._onPageExit = () => this.stopReadAloud();
@@ -1227,10 +1229,13 @@ const createMagazineReader = (config = {}) => ({
         }
     },
 
-    _pickTtsVoice(langPrefix) {
+    _pickTtsVoice(langPrefix, localOnly = false) {
         const voices = window.speechSynthesis?.getVoices?.() || [];
         if (!voices.length) return null;
-        const matching = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(langPrefix));
+        const matching = voices.filter((v) => {
+            if (!(v.lang || '').toLowerCase().startsWith(langPrefix)) return false;
+            return localOnly ? v.localService === true : true;
+        });
         if (!matching.length) return null;
         const preferred = matching.find((v) => /natural|google|microsoft|neural|samantha|gadis|ardi|aria|jenny/i.test(v.name));
         return preferred || matching[0];
@@ -1270,7 +1275,7 @@ const createMagazineReader = (config = {}) => ({
         return chunks;
     },
 
-    _speakCurrentChunk(delayMs = 0) {
+    _speakCurrentChunk(delayMs = 0, retriedFallback = false) {
         if (!this.ttsSupported) return;
         const synth = window.speechSynthesis;
         const token = ++this._ttsToken;
@@ -1302,16 +1307,33 @@ const createMagazineReader = (config = {}) => ({
         const utterance = new SpeechSynthesisUtterance(item.text);
         utterance.lang = langPrefix === 'id' ? 'id-ID' : 'en-US';
         utterance.rate = this.ttsRate;
-        const voice = this._pickTtsVoice(langPrefix);
+        const voice = retriedFallback
+            ? this._pickTtsVoice(langPrefix, true)
+            : this._pickTtsVoice(langPrefix, this._ttsForceLocalVoice);
         if (voice) {
             utterance.voice = voice;
         }
 
+        let started = false;
+        let launchTs = 0;
+
+        utterance.onstart = () => {
+            if (token === this._ttsToken) {
+                started = true;
+            }
+        };
+
         utterance.onend = () => {
             if (token !== this._ttsToken || this.ttsState !== 'playing') return;
+            // Guard against browsers with no active TTS engine that fire instant silent onend
+            const elapsed = launchTs ? performance.now() - launchTs : 999;
+            if (!started && elapsed < 80 && item.text.length > 15) {
+                this.stopReadAloud(this.ttsUnavailableMsg);
+                return;
+            }
             this.ttsIndex += 1;
             if (this.ttsIndex < this._ttsQueue.length) {
-                this._speakCurrentChunk(0);
+                this._speakCurrentChunk(0, false);
             } else {
                 this.stopReadAloud();
             }
@@ -1320,15 +1342,22 @@ const createMagazineReader = (config = {}) => ({
         utterance.onerror = (event) => {
             if (token !== this._ttsToken) return;
             if (event && (event.error === 'canceled' || event.error === 'interrupted')) return;
-            this.stopReadAloud();
+            // Retry once with local offline OS voice if an online voice failed (e.g., offline classroom Wi-Fi)
+            if (!retriedFallback && voice && voice.localService === false) {
+                this._ttsForceLocalVoice = true;
+                this._speakCurrentChunk(40, true);
+                return;
+            }
+            this.stopReadAloud(this.ttsUnavailableMsg);
         };
 
         const launch = () => {
             if (token !== this._ttsToken || this.ttsState !== 'playing') return;
+            launchTs = performance.now();
             try {
                 synth.speak(utterance);
             } catch (_) {
-                this.stopReadAloud();
+                this.stopReadAloud(this.ttsUnavailableMsg);
             }
         };
 
@@ -1392,7 +1421,7 @@ const createMagazineReader = (config = {}) => ({
         }
     },
 
-    stopReadAloud() {
+    stopReadAloud(errorMessage = '') {
         this._ttsToken++;
         if (this._ttsDelayTimer) {
             clearTimeout(this._ttsDelayTimer);
@@ -1408,7 +1437,7 @@ const createMagazineReader = (config = {}) => ({
         this.ttsState = 'idle';
         this.ttsIndex = 0;
         this.ttsTotal = 0;
-        this.ttsError = '';
+        this.ttsError = errorMessage;
     },
 });
 
