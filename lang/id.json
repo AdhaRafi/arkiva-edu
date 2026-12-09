@@ -309,6 +309,15 @@
     "Please enter an active email address.": "Masukkan alamat email yang aktif.",
     "This email is already registered. Please sign in instead.": "Email ini sudah terdaftar. Silakan masuk dengan akun yang ada.",
     "Please create a password of at least 8 characters.": "Buat kata sandi minimal 8 karakter.",
+    "Read Aloud": "Bacakan Otomatis",
+    "Pause Audio": "Jeda Suara",
+    "Resume Audio": "Lanjutkan Suara",
+    "Stop": "Berhenti",
+    "Reading aloud": "Sedang dibacakan",
+    "Audio paused": "Suara dijeda",
+    "Speech speed": "Kecepatan baca",
+    "Read aloud is not supported in this browser.": "Fitur baca otomatis tidak didukung di browser ini.",
+    "No readable text found on this page.": "Tidak ada teks yang bisa dibacakan di halaman ini.",
     "Password confirmation does not match.": "Konfirmasi kata sandi belum sama.",
     "Password must be at least 8 characters.": "Kata sandi minimal terdiri dari 8 karakter."
 }

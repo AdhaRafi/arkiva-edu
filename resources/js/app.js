@@ -912,6 +912,9 @@ const createLiquidNavbar = (cfg = {}) => ({
                 return;
             }
 
+            if (typeof window !== 'undefined' && window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
             if (window.Alpine?.destroyTree) {
                 Array.from(mainEl.children).forEach((ch) => window.Alpine.destroyTree(ch));
             }
@@ -1127,17 +1130,302 @@ const createLiquidNavbar = (cfg = {}) => ({
     },
 });
 
+const createMagazineReader = (config = {}) => ({
+    page: 1,
+    totalPages: 5,
+    showAllPages: false,
+    correctKey: config.correctKey || {},
+    quizAnswers: { q1: '', q2: '', q3: '', q4: '' },
+    quizError: '',
+    quizSubmitted: false,
+    quizIncompleteMsg: config.quizIncompleteMsg || 'Please answer all 4 questions first to unlock this issue PNG Award.',
+    ttsUnsupportedMsg: config.ttsUnsupportedMsg || 'Read aloud is not supported in this browser.',
+    ttsEmptyMsg: config.ttsEmptyMsg || 'No readable text found on this page.',
+    ttsSupported: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined',
+    ttsState: 'idle',
+    ttsRate: 1,
+    ttsIndex: 0,
+    ttsTotal: 0,
+    ttsError: '',
+    _ttsQueue: [],
+    _ttsToken: 0,
+    _ttsActiveEl: null,
+    _ttsDelayTimer: null,
+    _onPageExit: null,
+
+    init() {
+        this._onPageExit = () => this.stopReadAloud();
+        window.addEventListener('beforeunload', this._onPageExit);
+        window.addEventListener('pagehide', this._onPageExit);
+        if (this.ttsSupported) {
+            // Trigger async voice list loading in Chromium browsers
+            try {
+                window.speechSynthesis.getVoices();
+            } catch (_) {}
+        }
+    },
+
+    destroy() {
+        this.stopReadAloud();
+        if (this._onPageExit) {
+            window.removeEventListener('beforeunload', this._onPageExit);
+            window.removeEventListener('pagehide', this._onPageExit);
+            this._onPageExit = null;
+        }
+    },
+
+    setPage(n, scrollReader = true) {
+        this.stopReadAloud();
+        this.showAllPages = false;
+        this.page = Math.max(1, Math.min(this.totalPages, n));
+        if (scrollReader) {
+            this.$nextTick(() => {
+                document.getElementById('magazine-reader')?.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    },
+
+    stepPage(delta) {
+        if (this.showAllPages) return;
+        this.setPage(this.page + delta, true);
+    },
+
+    printMagazine() {
+        this.stopReadAloud();
+        this.showAllPages = true;
+        this.$nextTick(() => window.print());
+    },
+
+    submitQuiz() {
+        if (!this.quizAnswers.q1 || !this.quizAnswers.q2 || !this.quizAnswers.q3 || !this.quizAnswers.q4) {
+            this.quizError = this.quizIncompleteMsg;
+            return;
+        }
+        this.quizError = '';
+        this.quizSubmitted = true;
+    },
+
+    resetQuiz() {
+        this.quizAnswers = { q1: '', q2: '', q3: '', q4: '' };
+        this.quizError = '';
+        this.quizSubmitted = false;
+    },
+
+    quizScore() {
+        let s = 0;
+        if (this.quizAnswers.q1 === this.correctKey.q1) s++;
+        if (this.quizAnswers.q2 === this.correctKey.q2) s++;
+        if (this.quizAnswers.q3 === this.correctKey.q3) s++;
+        if (this.quizAnswers.q4 === this.correctKey.q4) s++;
+        return s;
+    },
+
+    _clearTtsHighlight() {
+        if (this._ttsActiveEl) {
+            this._ttsActiveEl.removeAttribute('data-tts-active');
+            this._ttsActiveEl = null;
+        }
+    },
+
+    _pickTtsVoice(langPrefix) {
+        const voices = window.speechSynthesis?.getVoices?.() || [];
+        if (!voices.length) return null;
+        const matching = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(langPrefix));
+        if (!matching.length) return null;
+        const preferred = matching.find((v) => /natural|google|microsoft|neural|samantha|gadis|ardi|aria|jenny/i.test(v.name));
+        return preferred || matching[0];
+    },
+
+    _collectReadableChunks() {
+        const reader = document.getElementById('magazine-reader');
+        if (!reader) return [];
+        const visiblePages = Array.from(reader.querySelectorAll('article.mag-page')).filter((el) => el.offsetParent !== null);
+        const selector = 'h2, h3, h4, p, li, dt, dd, blockquote, td';
+        const chunks = [];
+
+        visiblePages.forEach((article) => {
+            const nodes = Array.from(article.querySelectorAll(selector));
+            nodes.forEach((el) => {
+                if (el.offsetParent === null) return;
+                if (el.closest('.no-print, button, input, select, textarea, label, [aria-hidden="true"], [data-tts-skip]')) return;
+                // Avoid double-reading container elements that hold nested readable blocks
+                if (el.querySelector('h2, h3, h4, p, li, dt, dd, blockquote')) return;
+
+                const raw = (el.innerText || el.textContent || '')
+                    .replace(/\s+/g, ' ')
+                    .replace(/\s*·\s*/g, ', ')
+                    .trim();
+                if (raw.length < 3 || /^[\d\s/%.,+-]+$/.test(raw)) return;
+
+                // Split long paragraphs at sentence boundaries to prevent Chrome's 15s speech cutoff bug
+                if (raw.length > 210) {
+                    const sentences = raw.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+                    sentences.forEach((sentence) => chunks.push({ el, text: sentence }));
+                } else {
+                    chunks.push({ el, text: raw });
+                }
+            });
+        });
+
+        return chunks;
+    },
+
+    _speakCurrentChunk(delayMs = 0) {
+        if (!this.ttsSupported) return;
+        const synth = window.speechSynthesis;
+        const token = ++this._ttsToken;
+
+        if (this._ttsDelayTimer) {
+            clearTimeout(this._ttsDelayTimer);
+            this._ttsDelayTimer = null;
+        }
+
+        if (this.ttsIndex < 0 || this.ttsIndex >= this._ttsQueue.length) {
+            this.stopReadAloud();
+            return;
+        }
+
+        const item = this._ttsQueue[this.ttsIndex];
+        this._clearTtsHighlight();
+        if (item.el && item.el.isConnected) {
+            item.el.setAttribute('data-tts-active', 'true');
+            this._ttsActiveEl = item.el;
+            const rect = item.el.getBoundingClientRect();
+            const outOfView = rect.top < 100 || rect.bottom > window.innerHeight - 110;
+            if (outOfView) {
+                item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        const docLang = (document.documentElement.lang || 'en').toLowerCase();
+        const langPrefix = docLang.startsWith('id') ? 'id' : 'en';
+        const utterance = new SpeechSynthesisUtterance(item.text);
+        utterance.lang = langPrefix === 'id' ? 'id-ID' : 'en-US';
+        utterance.rate = this.ttsRate;
+        const voice = this._pickTtsVoice(langPrefix);
+        if (voice) {
+            utterance.voice = voice;
+        }
+
+        utterance.onend = () => {
+            if (token !== this._ttsToken || this.ttsState !== 'playing') return;
+            this.ttsIndex += 1;
+            if (this.ttsIndex < this._ttsQueue.length) {
+                this._speakCurrentChunk(0);
+            } else {
+                this.stopReadAloud();
+            }
+        };
+
+        utterance.onerror = (event) => {
+            if (token !== this._ttsToken) return;
+            if (event && (event.error === 'canceled' || event.error === 'interrupted')) return;
+            this.stopReadAloud();
+        };
+
+        const launch = () => {
+            if (token !== this._ttsToken || this.ttsState !== 'playing') return;
+            try {
+                synth.speak(utterance);
+            } catch (_) {
+                this.stopReadAloud();
+            }
+        };
+
+        if (delayMs > 0) {
+            this._ttsDelayTimer = setTimeout(launch, delayMs);
+        } else {
+            launch();
+        }
+    },
+
+    toggleReadAloud() {
+        this.ttsError = '';
+        if (!this.ttsSupported) {
+            this.ttsError = this.ttsUnsupportedMsg;
+            return;
+        }
+
+        const synth = window.speechSynthesis;
+
+        if (this.ttsState === 'playing') {
+            this._ttsToken++;
+            if (this._ttsDelayTimer) {
+                clearTimeout(this._ttsDelayTimer);
+                this._ttsDelayTimer = null;
+            }
+            synth.cancel();
+            this.ttsState = 'paused';
+            return;
+        }
+
+        if (this.ttsState === 'paused' && this._ttsQueue.length > 0) {
+            this.ttsState = 'playing';
+            this._speakCurrentChunk(40);
+            return;
+        }
+
+        const chunks = this._collectReadableChunks();
+        if (!chunks.length) {
+            this.ttsError = this.ttsEmptyMsg;
+            return;
+        }
+
+        const wasSpeaking = synth.speaking || synth.pending;
+        if (wasSpeaking) {
+            synth.cancel();
+        }
+        this._ttsQueue = chunks;
+        this.ttsTotal = chunks.length;
+        this.ttsIndex = 0;
+        this.ttsState = 'playing';
+        this._speakCurrentChunk(wasSpeaking ? 50 : 0);
+    },
+
+    cycleTtsRate() {
+        const rates = [1, 1.2, 0.85];
+        const nextIdx = (rates.indexOf(this.ttsRate) + 1) % rates.length;
+        this.ttsRate = rates[nextIdx];
+        if (this.ttsState === 'playing') {
+            window.speechSynthesis?.cancel();
+            this._speakCurrentChunk(45);
+        }
+    },
+
+    stopReadAloud() {
+        this._ttsToken++;
+        if (this._ttsDelayTimer) {
+            clearTimeout(this._ttsDelayTimer);
+            this._ttsDelayTimer = null;
+        }
+        if (this.ttsSupported) {
+            try {
+                window.speechSynthesis.cancel();
+            } catch (_) {}
+        }
+        this._clearTtsHighlight();
+        this._ttsQueue = [];
+        this.ttsState = 'idle';
+        this.ttsIndex = 0;
+        this.ttsTotal = 0;
+        this.ttsError = '';
+    },
+});
+
 if (typeof window !== 'undefined') {
     window.createStackedCarousel = createStackedCarousel;
     window.createLiquidNavbar = createLiquidNavbar;
+    window.createMagazineReader = createMagazineReader;
     document.addEventListener('alpine:init', () => {
         window.Alpine.data('stackedCarousel', createStackedCarousel);
         window.Alpine.data('stageAwardCard', createStageAwardCard);
         window.Alpine.data('liquidNavbar', createLiquidNavbar);
+        window.Alpine.data('magazineReader', createMagazineReader);
     });
     if (window.Alpine) {
         window.Alpine.data('stageAwardCard', createStageAwardCard);
         window.Alpine.data('stackedCarousel', createStackedCarousel);
         window.Alpine.data('liquidNavbar', createLiquidNavbar);
+        window.Alpine.data('magazineReader', createMagazineReader);
     }
 }

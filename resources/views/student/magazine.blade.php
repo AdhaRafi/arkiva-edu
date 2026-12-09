@@ -105,55 +105,15 @@
 
 <x-layouts.student :title="$currentIssue['issue_no'].' · '.$currentIssue['title']" :active-slug="$currentIssue['slug']">
     <div
-        x-data="{
-            page: 1,
-            totalPages: 5,
-            showAllPages: false,
+        x-data="magazineReader({
             correctKey: @js($correctMap),
-            quizAnswers: { q1: '', q2: '', q3: '', q4: '' },
-            quizError: '',
-            quizSubmitted: false,
-            setPage(n, scrollReader = true) {
-                this.showAllPages = false;
-                this.page = Math.max(1, Math.min(this.totalPages, n));
-                if (scrollReader) {
-                    this.$nextTick(() => {
-                        document.getElementById('magazine-reader')?.scrollIntoView({ behavior: 'smooth' });
-                    });
-                }
-            },
-            stepPage(delta) {
-                if (this.showAllPages) return;
-                this.setPage(this.page + delta, true);
-            },
-            printMagazine() {
-                this.showAllPages = true;
-                this.$nextTick(() => window.print());
-            },
-            submitQuiz() {
-                if (!this.quizAnswers.q1 || !this.quizAnswers.q2 || !this.quizAnswers.q3 || !this.quizAnswers.q4) {
-                    this.quizError = @js(__('Please answer all 4 questions first to unlock this issue PNG Award.'));
-                    return;
-                }
-                this.quizError = '';
-                this.quizSubmitted = true;
-            },
-            resetQuiz() {
-                this.quizAnswers = { q1: '', q2: '', q3: '', q4: '' };
-                this.quizError = '';
-                this.quizSubmitted = false;
-            },
-            quizScore() {
-                let s = 0;
-                if (this.quizAnswers.q1 === this.correctKey.q1) s++;
-                if (this.quizAnswers.q2 === this.correctKey.q2) s++;
-                if (this.quizAnswers.q3 === this.correctKey.q3) s++;
-                if (this.quizAnswers.q4 === this.correctKey.q4) s++;
-                return s;
-            }
-        }"
+            quizIncompleteMsg: @js(__('Please answer all 4 questions first to unlock this issue PNG Award.')),
+            ttsUnsupportedMsg: @js(__('Read aloud is not supported in this browser.')),
+            ttsEmptyMsg: @js(__('No readable text found on this page.')),
+        })"
         @mag-goto.window="setPage($event.detail, true)"
         @mag-print.window="printMagazine()"
+        @mag-read-aloud.window="toggleReadAloud()"
         @keydown.right.window="if (!['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) stepPage(1)"
         @keydown.left.window="if (!['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) stepPage(-1)"
     >
@@ -283,7 +243,50 @@
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
                         <button
                             type="button"
-                            @click="showAllPages = !showAllPages"
+                            @click="toggleReadAloud()"
+                            :aria-pressed="(ttsState === 'playing').toString()"
+                            :class="ttsState === 'playing'
+                                ? 'bg-[#141418] text-white border-[#141418] dark:bg-[#F59E0B] dark:text-[#141418] dark:border-[#F59E0B]'
+                                : 'bg-white dark:bg-[#242130] text-[#5B32F0] dark:text-[#DDD6FE] border-[#5B32F0] dark:border-[#A78BFA] hover:bg-[#F3EEFF] dark:hover:bg-[#2D2840]'"
+                            class="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-full border text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                        >
+                            <svg x-show="ttsState !== 'playing'" aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                            </svg>
+                            <svg x-show="ttsState === 'playing'" x-cloak aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="4" width="4.5" height="16" rx="1.2" />
+                                <rect x="13.5" y="4" width="4.5" height="16" rx="1.2" />
+                            </svg>
+                            <span x-text="ttsState === 'playing' ? @js(__('Pause Audio')) : (ttsState === 'paused' ? @js(__('Resume Audio')) : @js(__('Read Aloud')))">
+                                {{ __('Read Aloud') }}
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            x-show="ttsState !== 'idle'"
+                            x-cloak
+                            @click="cycleTtsRate()"
+                            :aria-label="@js(__('Speech speed')) + ': ' + ttsRate + 'x'"
+                            class="inline-flex items-center justify-center min-h-11 px-3 rounded-full border border-[#DFD5C5] dark:border-[#342F49] bg-white dark:bg-[#242130] text-xs font-extrabold text-[#141418] dark:text-[#F5F5F7] cursor-pointer"
+                            x-text="ttsRate + 'x'"
+                        ></button>
+
+                        <button
+                            type="button"
+                            x-show="ttsState !== 'idle'"
+                            x-cloak
+                            @click="stopReadAloud()"
+                            class="inline-flex items-center justify-center min-h-11 px-3.5 rounded-full border border-[#DC2626]/40 bg-white dark:bg-[#242130] text-xs sm:text-sm font-bold text-[#B91C1C] dark:text-[#FCA5A5] cursor-pointer"
+                        >
+                            {{ __('Stop') }}
+                        </button>
+
+                        <button
+                            type="button"
+                            @click="stopReadAloud(); showAllPages = !showAllPages"
                             class="inline-flex items-center justify-center min-h-11 px-4 rounded-full border border-[#6D5CE7] dark:border-[#A78BFA] bg-white dark:bg-[#242130] text-xs sm:text-sm font-bold text-[#141418] dark:text-[#F5F5F7] cursor-pointer"
                             x-text="showAllPages ? @js(__('Single Page View')) : @js(__('Read All 5 Pages'))"
                         >
@@ -299,6 +302,14 @@
                         </button>
                     </div>
                 </div>
+
+                <p
+                    x-show="ttsError"
+                    x-cloak
+                    role="status"
+                    class="mt-3 rounded-xl bg-[#FEF2F2] dark:bg-[#2E1A1E] border border-[#FECACA] dark:border-[#7F1D1D] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#991B1B] dark:text-[#FCA5A5]"
+                    x-text="ttsError"
+                ></p>
 
                 <div
                     role="tablist"
@@ -1000,5 +1011,55 @@
                 </button>
             </div>
         </section>
+
+        {{-- Floating Read Aloud mini-bar (visible only while actively reading or paused) --}}
+        <div
+            x-show="ttsState !== 'idle'"
+            x-cloak
+            role="region"
+            aria-label="{{ __('Read Aloud') }}"
+            class="no-print fixed bottom-5 left-4 right-20 sm:right-auto sm:left-5 z-40 flex items-center gap-2 rounded-full bg-[#181524] text-white border border-[#3B3358] shadow-xl pl-4 pr-2 py-1.5"
+        >
+            <span
+                aria-hidden="true"
+                :class="ttsState === 'playing' ? 'bg-[#34D399] tts-wave-dot' : 'bg-[#FBBF24]'"
+                class="w-2.5 h-2.5 rounded-full shrink-0"
+            ></span>
+            <span class="text-xs sm:text-sm font-bold truncate max-w-[165px] sm:max-w-none">
+                <span x-text="ttsState === 'playing' ? @js(__('Reading aloud')) : @js(__('Audio paused'))"></span>
+                <span class="text-[#C4B5FD] ml-1" x-text="ttsTotal ? `${ttsIndex + 1}/${ttsTotal}` : ''"></span>
+            </span>
+            <button
+                type="button"
+                @click="toggleReadAloud()"
+                :aria-label="ttsState === 'playing' ? @js(__('Pause Audio')) : @js(__('Resume Audio'))"
+                class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full bg-[#5B32F0] hover:bg-[#6D46F5] text-white transition-colors cursor-pointer shrink-0"
+            >
+                <svg x-show="ttsState === 'playing'" aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4.5" height="16" rx="1.2" />
+                    <rect x="13.5" y="4" width="4.5" height="16" rx="1.2" />
+                </svg>
+                <svg x-show="ttsState !== 'playing'" aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4" />
+                </svg>
+            </button>
+            <button
+                type="button"
+                @click="cycleTtsRate()"
+                :aria-label="@js(__('Speech speed')) + ': ' + ttsRate + 'x'"
+                class="inline-flex items-center justify-center min-h-11 px-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-extrabold text-white transition-colors cursor-pointer shrink-0"
+                x-text="ttsRate + 'x'"
+            ></button>
+            <button
+                type="button"
+                @click="stopReadAloud()"
+                aria-label="{{ __('Stop') }}"
+                class="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full bg-white/10 hover:bg-[#DC2626] text-white transition-colors cursor-pointer shrink-0"
+            >
+                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="6" width="12" height="12" rx="1.5" />
+                </svg>
+            </button>
+        </div>
     </div>
 </x-layouts.student>
